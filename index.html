@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Foresight: a women's fashion and accessories trend forecast built on the art of noticing, runway data and fashion history.">
+<meta property="og:title" content="Foresight">
+<meta property="og:description" content="The art of noticing. A women's fashion and accessories trend forecast for SS27 and FW27.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Foresight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Zilla+Slab:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a collected-pinboard issue. Cornflower ground like a cloth-bound book, tomato-red headlines, off-white cards, a zebra band
+   under the masthead, rounded Pinterest tiles. Garamond italic for the voice, Zilla Slab caps for headings, Instrument Sans to tap. */
+:root{
+  --bg:#EFE9DD; --surface:#FBF8F2; --ink:#3A2A24; --muted:#7A665C; --line:#DFD3C3;
+  --accent:#A3305A; --accent-ink:#FFFFFF; --wine:#3A2A24; --sage:#C6C567; --chamomile:#AE8241; --olive:#6A1747;
+  --rise:#B45424; --good:#6A1747; --chip:#EADFD3; --zebra:#211E1B; --zebra-bg:#EFE6D2;
+  --display:"Zilla Slab", "Rockwell", "Clarendon", Georgia, serif;
+  --serif:"EB Garamond", "Garamond", "Iowan Old Style", Georgia, serif;
+  --body:"Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono:"Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r:18px;
+  color-scheme:light;
+}
+ 
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;font-weight:400;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;margin:0}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.label{font-family:var(--body);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* masthead */
+.mast{padding-block:22px 26px}
+.issue{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+.issue span{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.mast-in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.logo{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(56px,12vw,132px);line-height:.85;letter-spacing:-.03em;color:var(--ink)}
+.tag{max-width:30ch;font-family:var(--display);font-size:clamp(18px,2.2vw,22px);line-height:1.35;margin:0}
+.tag em{color:var(--accent)}
+
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;
+  padding-block:10px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px;letter-spacing:.04em}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+nav.tabs a:hover:not([aria-current]){color:var(--ink);background:var(--chip)}
+
+section.view{padding-top:28px}
+.vhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.vhead h2{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(34px,5.4vw,56px);line-height:1}
+.vhead p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+
+/* buttons & inputs */
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);
+  padding:11px 20px;border-radius:999px;font-weight:500;font-size:14px;letter-spacing:.04em;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.small{padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.accent{background:var(--wine);border-color:var(--wine);color:var(--bg)}
+.field{display:grid;gap:6px}
+.field input,.field select,.field textarea{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.field textarea{min-height:84px;resize:vertical}
+
+/* season strip: a row of "covers" */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.day{all:unset;box-sizing:border-box;cursor:pointer;padding:16px 16px 14px;display:grid;gap:4px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.day .s{font-family:var(--display);font-style:italic;font-size:30px;line-height:1}
+.day .w{font-size:12px;color:var(--muted)}
+.day .h{font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.day[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day[aria-pressed="true"] .w,.day[aria-pressed="true"] .h{color:inherit;opacity:.8}
+.day:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;font-size:13px;letter-spacing:.03em;cursor:pointer;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--chip);font-weight:500}
+.spacer{flex:1}
+
+.fmeta{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:16px}
+.fmeta .label{color:var(--ink)}
+.status{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+/* trend cards */
+.trends{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.trend{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.band{display:flex;height:150px}
+.band i{flex:1;display:block}
+.band.photos{height:220px;gap:2px;background:var(--line)}
+.band.photos img{flex:1;min-width:0;object-fit:cover;height:100%}
+.tbody{padding:20px 22px 22px;display:grid;gap:12px;min-width:0}
+.trow{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.momentum{font-family:var(--display);font-style:italic;font-size:15px}
+.m-rising{color:var(--rise)} .m-emerging{color:var(--accent)} .m-peaking{color:var(--good)} .m-fading{color:var(--muted)}
+.trend h3{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.05}
+.thesis{margin:0;color:var(--ink)}
+.meter{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.meter .bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden}
+.meter .bar span{display:block;height:100%;background:var(--accent);border-radius:3px}
+.kv{display:grid;gap:8px;font-size:14px}
+.kv div{display:grid;grid-template-columns:92px 1fr;gap:10px}
+.kv dt{font-family:var(--body);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.kv dd{margin:0;min-width:0}
+.sw{display:flex;flex-wrap:wrap;gap:6px 12px}
+.sw span{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.sw i{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);display:inline-block}
+.why{font-size:14px;color:var(--muted);margin:0}
+.ev{display:flex;flex-wrap:wrap;gap:6px}
+.ev a{font-size:11px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.ev a:hover{border-color:var(--ink)}
+.look{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+
+.empty{border:1px dashed var(--line);border-radius:var(--r);padding:40px 24px;text-align:center;display:grid;gap:10px;justify-items:center;background:var(--surface)}
+.empty h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:32px}
+.empty p{margin:0;color:var(--muted);max-width:52ch}
+.notice{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:14px;color:var(--muted);background:var(--surface);margin-bottom:18px}
+
+/* signals */
+.sigs{display:grid;gap:0;border-top:1px solid var(--line)}
+.sig{display:grid;grid-template-columns:64px 140px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.sig .id{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.sig .num{font-family:var(--display);font-size:28px;color:var(--accent)}
+.sig .num.text{font-style:italic;font-size:22px;color:var(--ink)}
+.sig p{margin:0}
+.sig small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.sig:target{background:var(--chip)}
+.pantone{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin:8px 0 32px}
+.chipcard{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.chipcard i{display:block;height:110px}
+.chipcard div{padding:8px 10px}
+.chipcard b{display:block;font-size:14px}
+.chipcard span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+h3.sub{font-family:var(--display);font-style:italic;font-weight:400;font-size:28px;margin:8px 0 14px}
+
+/* boards */
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.bcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0}
+.bcard:focus-visible{outline:2px solid var(--accent)}
+.mosaic{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:2px;aspect-ratio:4/3;max-width:100%;background:var(--line)}
+.mosaic img,.mosaic i{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.mosaic > :first-child{grid-row:1 / 3}
+.bmeta{padding:12px 14px;display:grid;gap:4px}
+.bmeta b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.15}
+.bmeta span{font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:4px}
+.dots i{width:12px;height:12px;border-radius:50%;display:block;border:1px solid var(--line)}
+
+.boardview{display:grid;gap:20px}
+.bv-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:start}
+.bv-head h2{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(30px,5vw,48px);line-height:1.05}
+.masonry{columns:3 220px;column-gap:10px}
+.masonry figure{margin:0 0 10px;break-inside:avoid;border-radius:10px;overflow:hidden;background:var(--line)}
+.masonry img{display:block;width:100%}
+.readout{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:18px;display:grid;gap:12px}
+.readout h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:26px}
+.readout p{margin:0}
+.wall{columns:4 200px;column-gap:12px}
+.pin{margin:0 0 12px;break-inside:avoid;position:relative}
+.pin button.open{all:unset;cursor:pointer;display:block;width:100%}
+.pin button.open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pin img{display:block;width:100%;background:var(--surface)}
+.pin figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0 0;font-size:12px;color:var(--muted);min-width:0}
+.pin figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.heart{all:unset;cursor:pointer;flex:none;width:28px;height:28px;display:grid;place-items:center;color:var(--ink)}
+.heart svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.heart[aria-pressed="true"] svg{fill:currentColor}
+.heart:focus-visible{outline:2px solid var(--accent)}
+.heart.float{position:absolute;top:8px;right:8px;background:var(--bg);border-radius:50%}
+.masonry figure{position:relative}
+
+/* predictions */
+.preds{display:grid;gap:12px}
+.pred{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.pred.hasimg{grid-template-columns:96px minmax(0,1fr) auto}
+.pred img{width:96px;height:96px;object-fit:cover;border-radius:10px}
+.pred q{font-family:var(--display);font-size:22px;line-height:1.2;quotes:"\201C" "\201D"}
+.pred .pm{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px;color:var(--muted)}
+.pred .reason{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.agree{display:grid;justify-items:center;align-content:start;gap:2px}
+.agree button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:13px}
+.agree button[aria-pressed="true"]{background:var(--wine);color:var(--bg);border-color:var(--wine)}
+.agree .n{font-family:var(--mono);font-size:20px}
+.verdict{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.v-hit{background:var(--good);color:var(--bg)} .v-miss{background:var(--muted);color:var(--bg)}
+.linkbtn{all:unset;cursor:pointer;color:var(--muted);font-size:13px;text-decoration:underline}
+.linkbtn:focus-visible{outline:2px solid var(--accent)}
+
+/* sheet (dialog) */
+.sheet{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--ink) 40%,transparent);display:grid;place-items:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet form{background:var(--bg);border:1px solid var(--line);border-radius:22px;width:min(560px,100%);max-height:100%;overflow:auto;padding:22px;display:grid;gap:14px}
+.sheet h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:34px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.colors input{width:44px;height:36px;padding:0;border:1px solid var(--line);border-radius:6px;background:none}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.formerr{color:var(--rise);font-size:14px;margin:0}
+.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.footnote{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
+@media (max-width:640px){
+  .sig{grid-template-columns:1fr;gap:4px}
+  .pred,.pred.hasimg{grid-template-columns:minmax(0,1fr)}
+  .agree{justify-items:start;grid-auto-flow:column;align-items:center;gap:10px}
+  .row2{grid-template-columns:1fr}
+  .kv div{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:no-preference){ .trend,.bcard,.pred{transition:border-color .15s} .trend:hover,.bcard:hover{border-color:var(--muted)} }
+
+/* collected-pinboard overrides */
+.logo{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--accent);
+  font-size:clamp(72px,15vw,168px);letter-spacing:-.03em;line-height:.8}
+.tag{font-family:var(--serif);font-size:clamp(19px,2.2vw,23px);line-height:1.3;color:var(--ink);max-width:28ch}
+.tag em{font-style:italic;color:var(--accent)}
+.issue{border-bottom:1px solid var(--line)}
+.issue span{color:var(--muted)}
+.hero-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(120px,1fr);gap:10px;margin-top:24px;overflow-x:auto;scrollbar-width:none}
+.hero-strip .tile{all:unset;box-sizing:border-box;cursor:pointer;height:clamp(150px,22vw,240px);border-radius:var(--r);overflow:hidden;position:relative;display:block;background:var(--surface)}
+.hero-strip .tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero-strip img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-strip .tile span{position:absolute;left:12px;bottom:10px;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.1}
+.hero-strip .tile small{display:block;font-family:var(--body);font-style:normal;font-size:10px;letter-spacing:.12em;opacity:.8}
+.vhead h2,h3.sub,.empty h3,.sheet h3,.day .s{font-family:var(--display);font-style:normal;font-weight:600;text-transform:uppercase;color:var(--accent);letter-spacing:.01em;line-height:.95}
+.vhead h2{font-size:clamp(38px,6vw,64px)}
+h3.sub{font-size:26px}
+.empty h3{font-size:30px}
+.sheet h3{font-size:32px}
+.day .s{font-size:30px}
+.vhead p{font-family:var(--serif);font-size:19px;line-height:1.4;color:var(--ink)}
+.trend h3,.bmeta b,.bv-head h2,.readout h3{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;line-height:1.05;color:var(--ink)}
+.trend h3{font-size:34px}
+.bmeta b{font-size:24px}
+.bv-head h2{font-size:clamp(40px,6vw,64px)}
+.readout h3{font-size:28px}
+nav.tabs{border-bottom:0}
+nav.tabs a{border-radius:999px;font-size:14px;text-transform:none;letter-spacing:.01em;padding:9px 18px;font-weight:500}
+nav.tabs a[aria-current="page"]{background:var(--wine);color:var(--bg)}
+.btn{border-radius:999px;text-transform:none;font-size:14px;letter-spacing:.01em;background:var(--wine);border-color:var(--wine);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.accent{background:var(--wine);border-color:var(--wine);color:var(--bg)}
+.chip,.agree button,.ev a{border-radius:999px}
+.chip[aria-pressed="true"]{border-color:var(--wine);background:var(--wine);color:var(--bg)}
+.day{border-radius:var(--r);border:0;background:var(--surface)}
+.day .h{color:var(--olive)}
+.day[aria-pressed="true"]{background:var(--wine);color:var(--bg)}
+.day[aria-pressed="true"] .s{color:var(--bg)}
+.trend,.bcard{border:0;border-radius:var(--r);background:var(--surface)}
+.band{height:170px}
+.momentum{font-family:var(--serif);font-style:italic;font-weight:400;font-size:18px;text-transform:none;letter-spacing:0;color:var(--accent)}
+.meter .bar{height:5px;border-radius:3px;background:var(--chip)}.meter .bar span{border-radius:3px;background:var(--ink)}
+.kv dt{color:var(--olive)}
+.sw i{width:16px;height:16px}
+.why{font-family:var(--serif);font-size:17px;line-height:1.4;color:var(--muted)}
+.thesis{font-family:var(--serif);font-size:19px;line-height:1.35}
+.sig{border-bottom-color:var(--line)}
+.sig .num{font-family:var(--display);font-weight:600;font-size:30px;color:var(--accent)}
+.sig .num.text{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;font-size:24px;color:var(--ink)}
+.chipcard{border:0;border-radius:var(--r)}
+.chipcard i{height:120px}
+.chipcard b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:18px}
+.pred{border:0;border-radius:var(--r)}
+.pred q{font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px;line-height:1.2}
+.pred img{border-radius:12px}
+.agree button[aria-pressed="true"]{background:var(--wine);color:var(--bg);border-color:var(--wine)}
+.verdict{border-radius:999px}
+.field input,.field select,.field textarea{border-radius:12px}
+.sheet form{border-radius:24px;border:0}
+.thumbs img{border-radius:10px}
+.masonry figure{border-radius:16px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:20px 14px}
+.pin{margin:0;min-width:0}
+.pin img{border-radius:16px;aspect-ratio:3/4;width:100%;height:auto;object-fit:cover}
+.masonry{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;columns:auto!important}
+.masonry figure{margin:0!important}
+.masonry img{aspect-ratio:3/4;height:auto;object-fit:cover}
+.pin figcaption{font-size:14px;color:var(--ink);font-weight:500;padding:8px 4px 0}
+.mosaic{border-radius:var(--r) var(--r) 0 0;overflow:hidden}
+.readout{border:0;border-radius:var(--r)}
+.notice{border:0;border-radius:14px}
+.empty{border:1px dashed var(--line);border-radius:var(--r)}
+.footnote{font-family:var(--serif);font-style:italic;font-size:15px}
+.trend .why,.trend .label,.bmeta span,.pred .pm,.pred .reason,.sig small,.chipcard span,.empty p,.readout .label,.kv dd{color:var(--muted)}
+.trend,.bcard,.pred,.readout,.empty,.chipcard,.day,.notice{color:var(--ink)}
+.sig{border-bottom-color:var(--line)}
+.chip{color:var(--ink);border-color:var(--line)}
+.issue span{color:var(--ink)}
+.field input,.field select,.field textarea{background:#FFFFFF}
+.sheet form{background:var(--surface)}
+.sheet form .label{color:var(--muted)}
+.footnote{color:var(--ink);border-top-color:var(--line)}
+.mast{padding-block:20px 8px;text-align:center}
+.issue{border-bottom:1px solid var(--ink);padding-bottom:7px;margin-bottom:0}
+.issue span{color:var(--ink);font-size:10px;letter-spacing:.24em}
+.logo{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent);
+  font-size:clamp(64px,11vw,128px);line-height:1;letter-spacing:-.02em;padding:.12em 0 .14em}
+.kicker{margin:0 0 18px;font-family:var(--body);font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
+.steps{list-style:none;margin:0;padding:9px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  display:flex;justify-content:center;flex-wrap:wrap;gap:6px 0}
+.steps li{font-family:var(--body);font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--ink)}
+.steps li+li::before{content:"·";margin:0 22px;color:var(--accent)}
+nav.tabs{justify-content:flex-start}
+nav.tabs a:first-child{margin-left:auto}
+nav.tabs a:last-child{margin-right:auto}
+
+/* about */
+.about{max-width:880px;margin:0 auto;display:grid;gap:0}
+.ab-hero{text-align:center;padding-block:12px 36px;border-bottom:1px solid var(--ink)}
+.ab-title{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7vw,76px);line-height:1;color:var(--ink);text-transform:none;letter-spacing:-.01em;margin:6px 0 18px}
+.ab-title em{font-style:italic;color:var(--accent)}
+.ab-lede{font-family:var(--serif);font-size:clamp(19px,2.2vw,23px);line-height:1.45;max-width:38ch;margin:0 auto;color:var(--ink)}
+.ab-sec{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 24px;padding-block:36px;border-bottom:1px solid var(--line)}
+.ab-num{font-family:var(--body);font-size:11px;font-weight:500;letter-spacing:.2em;color:var(--accent);padding-top:10px}
+.ab-body{display:grid;gap:14px;min-width:0}
+.ab-body h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(28px,3.6vw,38px);line-height:1.05;color:var(--ink);margin:0}
+.ab-body p{margin:0;font-size:16px;line-height:1.6;max-width:62ch}
+.ab-note{font-family:var(--serif);font-style:italic;font-size:18px!important;color:var(--accent)}
+.laver{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-block:6px}
+.laver div:nth-child(-n+6){border-bottom:1px solid var(--line)}
+@media (max-width:640px){.laver{grid-template-columns:repeat(3,minmax(0,1fr))}.laver div{border-bottom:1px solid var(--line)}}
+.laver div{padding:12px 10px;border-right:1px solid var(--line);display:grid;gap:4px}
+.laver div:last-child{border-right:0}
+.laver b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:19px;line-height:1}
+.laver span{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.laver .now{background:var(--accent);color:var(--accent-ink)}
+.laver .now span{color:inherit;opacity:.85}
+.ab-stat{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.ab-stat span{font-family:var(--serif);font-size:56px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.hem{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:0;border-top:1px solid var(--ink)}
+.hem li{padding:12px 14px 12px 0;font-size:14px;display:grid;gap:2px}
+.hem b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink)}
+.echoes{display:grid;gap:0;border-top:1px solid var(--ink)}
+.echo{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.echo .then{font-size:14px;color:var(--muted)}
+.echo .arr{color:var(--accent);text-align:center}
+.echo .nowt{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.1}
+.flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.flows>div{background:var(--surface);border-radius:var(--r);padding:18px;display:grid;gap:6px;align-content:start}
+.flows .arrow{font-size:26px;line-height:1;color:var(--accent)}
+.flows b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px}
+.flows p{font-size:14px;line-height:1.5}
+.curve{width:100%;max-width:640px;height:auto}
+.horizons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.horizons div{padding:14px 16px 14px 0;display:grid;gap:4px}
+.horizons b{font-family:var(--serif);font-size:24px;font-weight:400;color:var(--accent)}
+.horizons span{font-size:14px}
+.horizons i{font-family:var(--serif);font-size:15px;color:var(--muted)}
+.ab-src{display:flex;flex-wrap:wrap;gap:6px 18px;padding-block:24px;font-size:13px}
+.ab-src .label{width:100%}
+@media (max-width:640px){.ab-sec{grid-template-columns:1fr}.ab-num{padding-top:0}.echo{grid-template-columns:1fr;gap:2px}.echo .arr{display:none}}
+
+.open-trend{justify-self:start}
+.trend .band.photos{cursor:default}
+.tdetail{display:grid;gap:22px}
+.td-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 40px;align-items:start}
+.td-head h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(40px,6vw,68px);line-height:1;margin:6px 0 10px;color:var(--ink)}
+.tdetail .why{max-width:70ch}
+@media (max-width:760px){.td-head{grid-template-columns:1fr}}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:34px}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--surface);border-radius:var(--r);padding:16px 16px 14px;display:grid;gap:4px;position:relative}
+.stat .sn{font-family:var(--serif);font-size:38px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat .sl{font-size:13px;line-height:1.35}
+.stat .sid{position:absolute;top:12px;right:14px;font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.moments{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));border-top:1px solid var(--ink);margin-bottom:34px}
+.mom{display:grid;gap:2px;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+.mom b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;line-height:1.1}
+.mom span{font-size:12px;color:var(--muted)}
+.mood{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:24px}
+.mood div{display:grid;gap:4px;padding:16px;border:1px solid var(--line);border-radius:var(--r)}
+.mood b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px;color:var(--accent)}
+.mood span{font-size:13px}
+.srcline{font-size:12px;color:var(--muted);line-height:1.7}
+.stat:target,.mom:target,.stat:focus,.mom:focus{outline:2px solid var(--accent);outline-offset:2px}
+
+/* scroll intro + reveals */
+.intro{position:relative}
+.cue{display:none}
+html.intro-on .intro{height:calc(var(--mastH,300px) + var(--introD,70vh))}
+html.intro-on .mast{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg)}
+html.intro-on .logo{will-change:transform;transform-origin:50% 50%;position:relative;z-index:2}
+html.intro-on .mast .issue,html.intro-on .mast .kicker,html.intro-on .mast .steps{opacity:var(--chrome,1);transition:none}
+html.intro-on .cue{display:flex;position:fixed;left:0;right:0;bottom:max(28px,calc(env(safe-area-inset-bottom,0px) + 20px));z-index:7;flex-direction:column;align-items:center;gap:10px;pointer-events:none;opacity:var(--cue,1);
+  font-family:var(--body);font-size:10px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
+.cue i{display:block;width:1px;height:38px;background:var(--ink);transform-origin:top;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+html.rv-ready .reveal{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 70ms)}
+html.rv-ready .reveal:not(.in){opacity:0;transform:translateY(26px)}
+@media (prefers-reduced-motion: reduce){.cue{display:none!important}html.rv-ready .reveal{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="intro" id="intro">
+<header class="mast wrap" id="mast">
+  <div class="issue"><span>No. 01</span><span>November 2026</span><span>SS27 to SS29</span></div>
+  <h1 class="logo">foresight</h1>
+  <p class="kicker">The art of noticing</p>
+  <ol class="steps" aria-label="How Foresight works">
+    <li>Notice</li><li>Connect</li><li>Forecast</li>
+  </ol>
+</header>
+</div>
+<div class="cue" id="cue" aria-hidden="true"><span>Scroll to notice</span><i></i></div>
+
+<div class="wrap">
+  <nav class="tabs" aria-label="Sections">
+    <a href="#forecast" data-view="forecast">Forecast</a>
+    <a href="#signals" data-view="signals">Runway notes</a>
+    <a href="#predictions" data-view="predictions">Predictions</a>
+    <a href="#about" data-view="about">About</a>
+    <span id="authbox" style="margin-left:auto;display:inline-flex;gap:.5em;align-items:center"></span>
+  </nav>
+
+  <!-- FORECAST -->
+  <section class="view" id="v-forecast">
+    <div class="vhead">
+      <div>
+        <h2>The forecast</h2>
+        <p>Pick a season, from next spring all the way to 2029. Every trend comes with its colors, the pieces to look for, the designers already doing it, and the last time it came around.</p>
+      </div>
+    </div>
+    <div class="strip" role="group" aria-label="Season" id="seasons"></div>
+    <div class="controls">
+      <div class="chips" role="group" aria-label="Category" id="cats" hidden></div>
+      <span class="spacer"></span>
+      <button class="btn accent" id="gen" type="button" hidden>Generate forecast</button>
+      <button class="btn ghost" id="stop" type="button" hidden>Stop</button>
+    </div>
+    <div class="fmeta" id="fmeta"></div>
+    <div id="forecast"></div>
+  </section>
+
+  <!-- SIGNALS -->
+  <section class="view" id="v-signals" hidden>
+    <div class="vhead">
+      <div>
+        <h2>Runway notes</h2>
+        <p>The real numbers and runway moments behind every forecast, from what people are searching to what designers sent out for Spring/Summer 2027.</p>
+      </div>
+    </div>
+    <h3 class="sub" id="S11" tabindex="-1">Pantone's SS27 runway palette</h3>
+    <div class="pantone" id="pantone"></div>
+    <h3 class="sub" id="S23" tabindex="-1">WGSN's SS27 key colours</h3>
+    <div class="pantone" id="wgsncol"></div>
+    <h3 class="sub">By the numbers</h3>
+    <div class="stats" id="stats"></div>
+    <h3 class="sub">On the runway</h3>
+    <div class="moments" id="moments"></div>
+    <h3 class="sub" id="S24" tabindex="-1">The mood for 2027</h3>
+    <div class="mood" id="mood"></div>
+    <p class="srcline" id="srcline"></p>
+  </section>
+
+  <!-- BOARDS -->
+  <section class="view" id="v-boards" hidden>
+    <div id="boards-list">
+      <div class="vhead">
+        <div>
+          <h2>Inspo</h2>
+          <p>Everything worth noticing: what people wear, what museums hang, the rooms, the colors, the little details. Browse, save your favorites, or start a board of what you've noticed.</p>
+        </div>
+        <button class="btn" id="newBoard" type="button">New board</button>
+      </div>
+      <div id="boards-note"></div>
+      <div class="controls" style="margin-top:0">
+        <div class="chips" role="group" aria-label="Show" id="ifilter">
+          <button class="chip" type="button" data-f="all" aria-pressed="true">All inspo</button>
+          <button class="chip" type="button" data-f="boards" aria-pressed="false">Boards</button>
+          <button class="chip" type="button" data-f="saved" aria-pressed="false">Saved</button>
+        </div>
+      </div>
+      <div id="wall"></div>
+      <div class="boards" id="boards" hidden></div>
+    </div>
+    <div id="board-view" hidden></div>
+  </section>
+
+  <!-- PREDICTIONS -->
+  <section class="view" id="v-predictions" hidden>
+    <div class="vhead">
+      <div>
+        <h2>Your calls</h2>
+        <p>Say what you think is coming, for next season or years out. Agree with the calls you believe. When the season arrives, each one gets marked as came true or missed.</p>
+      </div>
+      <button class="btn" id="newPred" type="button">Make a prediction</button>
+    </div>
+    <div id="preds-note"></div>
+    <div class="controls" style="margin-top:0">
+      <div class="chips" role="group" aria-label="Sort predictions" id="psort">
+        <button class="chip" type="button" data-sort="top" aria-pressed="true">Most agreed</button>
+        <button class="chip" type="button" data-sort="new" aria-pressed="false">Newest</button>
+      </div>
+    </div>
+    <div class="preds" id="preds"></div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="view" id="v-about" hidden>
+    <div class="about">
+      <header class="ab-hero">
+        <p class="kicker">About Foresight</p>
+        <h2 class="ab-title">Fashion moves <em>in circles.</em></h2>
+        <p class="ab-lede">Nothing in fashion is ever entirely new. Hemlines rise and fall, colors fade out and come back, and a look your mother wore turns up on a runway twenty years later. Trend forecasting is the art of noticing where we are on that circle, and what's coming around next.</p>
+      </header>
+
+      <section class="ab-sec">
+        <div class="ab-num">01</div>
+        <div class="ab-body">
+          <h3>Laver's Law</h3>
+          <p>In 1937 the fashion historian James Laver mapped how our feelings about a style change over time, in his book <i>Taste and Fashion</i>. The same look is shocking before its moment, chic during it, ugly soon after, and beautiful again a century later.</p>
+          <div class="laver" role="list" aria-label="Laver's Law timeline">
+            <div role="listitem"><b>Indecent</b><span>10 years before</span></div>
+            <div role="listitem"><b>Shameless</b><span>5 years before</span></div>
+            <div role="listitem"><b>Outré</b><span>1 year before</span></div>
+            <div role="listitem" class="now"><b>Smart</b><span>In fashion now</span></div>
+            <div role="listitem"><b>Dowdy</b><span>1 year after</span></div>
+            <div role="listitem"><b>Hideous</b><span>10 years after</span></div>
+            <div role="listitem"><b>Ridiculous</b><span>20 years after</span></div>
+            <div role="listitem"><b>Amusing</b><span>30 years after</span></div>
+            <div role="listitem"><b>Quaint</b><span>50 years after</span></div>
+            <div role="listitem"><b>Charming</b><span>70 years after</span></div>
+            <div role="listitem"><b>Romantic</b><span>100 years after</span></div>
+            <div role="listitem"><b>Beautiful</b><span>150 years after</span></div>
+          </div>
+          <p class="ab-note">Foresight reads this in reverse: when a look reaches "amusing" or "charming," it's ready to come back.</p>
+        </div>
+      </section>
+
+      <section class="ab-sec">
+        <div class="ab-num">02</div>
+        <div class="ab-body">
+          <h3>The 20-year cycle</h3>
+          <div class="ab-stat"><span>37,000</span>garments studied, going back to 1869</div>
+          <p>In 2026, mathematicians at Northwestern University tested the old saying that styles return every 20 years. They measured hemlines, waistlines and necklines across nearly 160 years of women's clothing and found that trends often do resurface roughly every two decades. Designers change a style just enough to feel new while staying familiar, so looks swing back and forth.</p>
+          <ol class="hem" aria-label="Hemlines through the 20th century">
+            <li><b>1920s</b>Short skirts peak</li>
+            <li><b>1940s–50s</b>Longer lengths return</li>
+            <li><b>1960s</b>The miniskirt</li>
+            <li><b>1980s on</b>Short, midi and floor-length all at once</li>
+          </ol>
+          <p>The study also found that since the 1980s the cycle has fragmented: there's more variety and less conformity. That's why noticing matters more than ever. There isn't one trend anymore, there are many cycles running at once.</p>
+        </div>
+      </section>
+
+      <section class="ab-sec">
+        <div class="ab-num">03</div>
+        <div class="ab-body">
+          <h3>Last time, this time</h3>
+          <p>Every Foresight trend comes with the era it echoes.</p>
+          <div class="echoes" id="echoes"></div>
+        </div>
+      </section>
+
+      <section class="ab-sec">
+        <div class="ab-num">04</div>
+        <div class="ab-body">
+          <h3>How trends travel</h3>
+          <div class="flows">
+            <div><span class="arrow" aria-hidden="true">↓</span><b>Trickle-down</b><p>Georg Simmel, 1904. Styles start with the elite and filter down as everyone else copies them, until the elite move on.</p></div>
+            <div><span class="arrow" aria-hidden="true">→</span><b>Trickle-across</b><p>Charles King, 1963. With mass production, a style reaches every price point in the same season and spreads sideways through peer groups.</p></div>
+            <div><span class="arrow" aria-hidden="true">↑</span><b>Bubble-up</b><p>Ted Polhemus, 1994. Street style and subcultures invent the look first; runways and brands pick it up later.</p></div>
+          </div>
+          <p class="ab-note">Today all three happen at once, which is why Foresight watches runways, the street and what people save and share.</p>
+        </div>
+      </section>
+
+      <section class="ab-sec">
+        <div class="ab-num">05</div>
+        <div class="ab-body">
+          <h3>The life of a trend</h3>
+          <svg class="curve" viewBox="0 0 640 210" role="img" aria-labelledby="curveT">
+            <title id="curveT">A trend rises, peaks and fades over time</title>
+            <path d="M20 180 C 150 180, 200 30, 320 30 S 490 180, 620 180" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+            <line x1="20" y1="180" x2="620" y2="180" stroke="var(--line)" stroke-width="1"/>
+            <g font-family="Instrument Sans, Helvetica, Arial, sans-serif" font-size="12" fill="var(--ink)" text-anchor="middle">
+              <circle cx="105" cy="168" r="4" fill="var(--olive)"/><text x="105" y="200">Emerging</text>
+              <circle cx="215" cy="85" r="4" fill="var(--rise)"/><text x="190" y="80">Rising</text>
+              <circle cx="320" cy="30" r="4" fill="var(--accent)"/><text x="320" y="20">Peaking</text>
+              <circle cx="470" cy="135" r="4" fill="var(--muted)"/><text x="505" y="128">Fading</text>
+            </g>
+          </svg>
+          <p>Every trend card on Foresight carries one of these four labels, so you can see where it sits on the curve. The earlier you catch something, the further ahead you are.</p>
+        </div>
+      </section>
+
+      <section class="ab-sec">
+        <div class="ab-num">06</div>
+        <div class="ab-body">
+          <h3>How the professionals do it</h3>
+          <p>WGSN, the industry's leading forecaster, works across three time horizons, the same way Foresight's seasons do:</p>
+          <div class="horizons">
+            <div><b>0–12 months</b><span>What to make and stock now</span><i>Foresight: SS27</i></div>
+            <div><b>12–36 months</b><span>Product design and direction</span><i>Foresight: FW27 to FW28</i></div>
+            <div><b>3+ years</b><span>Big cultural shifts</span><i>Foresight: SS29</i></div>
+          </div>
+          <p>WGSN reads every signal through six forces it calls STEPIC: Society, Technology, Environment, Politics, Industry, and Creativity and Culture. For 2027, its public forecasts name Luminous Blue as Colour of the Year, with Coloro, and describe a consumer mood of "strategic joy," "witherwill" and "suspicious optimism."</p>
+          <p class="ab-note">WGSN is built by experts writing reports. Foresight takes the same idea, data plus history plus noticing, and makes it visual, interactive and open to everyone's eye.</p>
+        </div>
+      </section>
+
+      <footer class="ab-src">
+        <span class="label">Sources</span>
+        <a href="https://www.readingdesign.org/lavers-law" target="_blank" rel="noopener">Laver's Law, Reading Design</a>
+        <a href="https://www.popsci.com/science/clothes-style-20-year-rule/" target="_blank" rel="noopener">Clothes really do come back every 20 years, Popular Science</a>
+        <a href="https://www.wgsn.com/en/wgsn-methodology" target="_blank" rel="noopener">WGSN methodology</a>
+        <a href="https://www.wgsn.com/en/wgsn/press/press-releases/wgsn-and-coloro-reveal-colour-year-2027-luminous-blue-and-s/s-27-key" target="_blank" rel="noopener">WGSN x Coloro, Colour of the Year 2027</a>
+        <a href="https://www.wgsn.com/en/wgsn/press/press-releases/future-consumer-2027-emotions" target="_blank" rel="noopener">WGSN, Future Consumer 2027</a>
+      </footer>
+    </div>
+  </section>
+
+  <p class="footnote">Runway notes gathered November 2026 from Trendalytics, FashionUnited, W Magazine, Hello! Fashion and WGSN. Pantone and Coloro swatches are screen approximations. WGSN information comes from its public press releases and methodology page. Forecasts are analysis of these signals, not guarantees. Trend images come from the author's own photography and from Pinterest, collected for research and editorial purposes; all rights belong to their original creators, and any image will be credited or removed on request.</p>
+</div>
+
+<div id="sheet" class="sheet" hidden></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+/* ---------------- data ---------------- */
+const SRC = {
+  tr:{n:"Trendalytics, SS27 runway recap",u:"https://blog.trendalytics.co/ss27-womenswear-runway-recap-trends"},
+  fug:{n:"FashionUnited, SS27 green",u:"https://fashionunited.com/news/fashion/ss27-color-trend-many-shades-of-green-at-chanel-prada-loewe/2026102475309"},
+  fup:{n:"FashionUnited, Pantone NYFW SS27",u:"https://fashionunited.com/news/fashion/pantone-nyfw-spring-summer-2027-color-trend-report-the-top-10-colors/2026092174743"},
+  w:{n:"W Magazine, Spring 2027 runways",u:"https://www.wmagazine.com/fashion/spring-2027-runway-trends-photos"},
+  hm:{n:"Hello! Fashion, PFW SS27",u:"https://www.hellomagazine.com/hfm/fashion-trends/927679/paris-fashion-week-ss27-trend-report/"},
+  wc:{n:"WGSN x Coloro, Colour of the Year 2027",u:"https://www.wgsn.com/en/wgsn/press/press-releases/wgsn-and-coloro-reveal-colour-year-2027-luminous-blue-and-s/s-27-key"},
+  wf:{n:"WGSN, Future Consumer 2027",u:"https://www.wgsn.com/en/wgsn/press/press-releases/future-consumer-2027-emotions"}
+};
+const WGSN_COLOURS=[["Luminous Blue","125-28-38","#3E6ED6"],["Energy Orange","018-57-34","#EE7A33"],["Pop Pink","151-73-22","#EE9BBE"],["Meadowland Green","050-61-19","#93AE6C"],["Clay","014-60-13","#B78A70"]];
+const SIGNALS = [
+  {id:"S01",num:"+3,800%",text:"Funnel-neck windbreakers, market adoption year over year. The sharpest jump of the season.",src:"tr"},
+  {id:"S02",num:"+294%",text:"Hot pants lead short silhouettes in market adoption.",src:"tr"},
+  {id:"S03",num:"+143%",text:"Consumer searches for capris and culottes.",src:"tr"},
+  {id:"S04",num:"+137%",text:"Searches for sculptural heels. Buckle belts are up 100%, and fringe bags show high purchase intent.",src:"tr"},
+  {id:"S05",num:"+144%",text:"Influencer adoption of low buns. Bare nails are up 83%.",src:"tr"},
+  {id:"S06",num:"+72%",text:"Peplum, market adoption.",src:"tr"},
+  {id:"S07",num:"+61%",text:"Blush pink, market adoption. Sunshine yellow and orange each passed 2 million TikTok views.",src:"tr"},
+  {id:"S08",num:"+53%",text:"Graphic prints, market adoption. Zebra print searches are up 23%.",src:"tr"},
+  {id:"S09",num:"+45%",text:"Lace and chiffon adoption. Nylon is up 35%.",src:"tr"},
+  {id:"S10",num:"Green",text:"Green read almost as a neutral across New York, London, Milan and Paris: pistachio at Chanel, emerald and sage at Prada, kelly at Loewe, mint and forest at Victoria Beckham.",src:"fug"},
+  {id:"S11",num:"Pantone",text:"Pantone's top ten NYFW colors for SS27 run from pale Anise Flower yellow to Princess Blue, Chili Pepper red and Lavender Oil.",src:"fup"},
+  {id:"S12",num:"Gold",text:"Head-to-toe gold at Saint Laurent, Gucci, McQueen, Zimmermann and Georges Hobeika.",src:"hm"},
+  {id:"S13",num:"Purple",text:"Bruised purple tones at Chanel, Longchamp and Miu Miu.",src:"hm"},
+  {id:"S14",num:"Wedges",text:"Thick, chunky wedges at Chloé, Elie Saab, Vivienne Westwood and Victoria Beckham.",src:"hm"},
+  {id:"S15",num:"Drenching",text:"One color head to toe at Celine, Akris and Stella McCartney.",src:"hm"},
+  {id:"S16",num:"Aloha",text:"Hawaiian shirts and prints at Loro Piana, Miu Miu and Loewe.",src:"w"},
+  {id:"S17",num:"Bra tops",text:"Bras worn as tops at Givenchy, Prada and Tom Ford.",src:"w"},
+  {id:"S18",num:"Plastics",text:"Plastic and PVC pieces at Chloé, Ferragamo, Maison Margiela and Prada.",src:"w"},
+  {id:"S19",num:"Clash",text:"Clashing prints at Polo Ralph Lauren, Chanel, Prada and Jil Sander.",src:"w"},
+  {id:"S20",num:"Beading",text:"Baroque beading at Chanel, The Row, Loewe and Celine.",src:"w"},
+  {id:"S21",num:"Rumpled",text:"Deliberately rumpled, undone dressing at Julie Kegels, August Barron and Miu Miu.",src:"w"},
+  {id:"S22",num:"Skirts",text:"Skirts everywhere at Prada, Marni and Tory Burch; plaid and check at Jean Paul Gaultier and Marni.",src:"w"},
+  {id:"S23",num:"Blue",text:"WGSN and Coloro name Luminous Blue the Colour of the Year 2027, with Energy Orange, Pop Pink, Meadowland Green and Clay as the SS27 key colours.",src:"wc"},
+  {id:"S24",num:"Joy",text:"WGSN's Future Consumer 2027 names three emotions: Strategic Joy (choosing hope on purpose), Witherwill (wanting a break from responsibility) and Suspicious Optimism (hopeful, but wary of tech and AI).",src:"wf"}
+];
+const PANTONE = [
+  ["Anise Flower","12-0717","#F1E2A9"],["Princess Blue","19-4150","#00539C"],["Waterfall","15-5516","#3CA9A0"],
+  ["Langoustino","16-1440","#CB6D55"],["Chili Pepper","19-1557","#9B1B30"],["Rosy Future","15-1910","#E3A3B4"],
+  ["Dragon Fire","16-1460","#F2683A"],["Daiquiri Green","12-0435","#DCE58A"],["Hibiscus","18-1762","#D9384A"],["Lavender Oil","15-3615","#B6A8C8"]
+];
+const SEASONS = [
+  {k:"ss27",name:"SS 27",w:"Spring 2027",h:"Next season",out:"next spring, about 5 months out; SS27 runway data is in"},
+  {k:"fw27",name:"FW 27",w:"Fall 2027",h:"1 year out",out:"fall/winter 2027, about a year out"},
+  {k:"ss28",name:"SS 28",w:"Spring 2028",h:"1.5 years out",out:"spring/summer 2028, about 18 months out"},
+  {k:"fw28",name:"FW 28",w:"Fall 2028",h:"2 years out",out:"fall/winter 2028, about two years out"},
+  {k:"ss29",name:"SS 29",w:"Spring 2029",h:"2.5 years out",out:"spring/summer 2029, about two and a half years out; think in big cultural shifts, not specific items"}
+];
+const CATS = [["womenswear","Women's fashion and accessories"]];
+
+const OUTLOOK = { /* Foresight's editorial outlook, built from the signals above */
+  title:"Foresight outlook", by:"Foresight editors", at:"2026-11-04T12:00:00",
+  trends:[
+    {key:"green",name:"Green goes neutral",momentum:"rising",confidence:88,
+     thesis:"Green replaces beige as the color you build a wardrobe on, from pistachio to deep emerald.",
+     colors:[["Pistachio","#C4D79F"],["Mint","#B5DEC6"],["Sage","#9DAF8A"],["Emerald","#2C7A58"],["Forest","#24493A"]],
+     pieces:["Mint oxford shirt","Pistachio tweed","Emerald knit","Teal tailored trouser"],
+     brands:["Chanel","Prada","Loewe","Victoria Beckham","Carolina Herrera"],
+     why:"Every major city showed it, and Pantone's own list leans green with Waterfall and Daiquiri Green.",evidence:["S10","S11"],q:"green runway spring 2027",tags:["green","emerald","mint","sage"],echo:"1970s avocado and olive, the last time green was a wardrobe basic"},
+    {key:"sheer",name:"Sheer and undone",momentum:"rising",confidence:82,
+     thesis:"Light layers, visible lingerie and a deliberately rumpled finish. Polish starts to look try-hard.",
+     colors:[["Blush","#EBC3C0"],["Pearl","#EEE7DC"],["Rosy Future","#E3A3B4"],["Antique white","#F2EBDD"]],
+     pieces:["Chiffon layers","Bra worn as a top","Lace trims","Slept-in shirting"],
+     brands:["Dior","Chanel","Givenchy","Prada","Tom Ford","Miu Miu"],
+     why:"Lace and chiffon adoption is up 45% and blush pink is up 61%, matching what showed on the runway.",evidence:["S09","S07","S17","S21"],q:"sheer layers runway 2027",tags:["lace","sheer","chiffon","lingerie"],echo:"1990s slip dresses and lingerie as outerwear"},
+    {key:"track",name:"Track meets tailoring",momentum:"emerging",confidence:79,
+     thesis:"Technical sportswear crosses into preppy suiting: windbreakers over pinstripes, nylon with rugby shirts.",
+     colors:[["Princess Blue","#00539C"],["Dolphin grey","#7E8287"],["Chili Pepper","#9B1B30"],["Off white","#F1EEE6"]],
+     pieces:["Funnel-neck windbreaker","Pinstripe trouser","Side-stripe track pant","Rugby shirt"],
+     brands:[],
+     why:"Funnel-neck windbreakers jumped 3,800% in market adoption, the biggest single number this season.",evidence:["S01","S09"],q:"windbreaker tailoring runway 2027",tags:["windbreaker","pinstripe","sportswear","nylon"],echo:"Early 1990s sportswear meets the office, nylon over suiting"},
+    {key:"acc",name:"Accessories galore",momentum:"rising",confidence:77,
+     thesis:"Shoes, belts and bags become the main event: carved wedges, sculptural heels and statement belts, worn with shorter hems that show them off.",
+     colors:[["Anise Flower","#F1E2A9"],["Dragon Fire","#F2683A"],["Sunshine","#F6C343"],["Tan","#B98A5E"]],
+     pieces:["Sculptural heel","Chunky wedge","Statement belt","Fringe bag","Capris"],
+     brands:["Chloé","Elie Saab","Vivienne Westwood","Victoria Beckham"],
+     why:"Searches for sculptural heels are up 137% and buckle belts 100%, wedges came through in Paris, and capri searches are up 143%.",evidence:["S02","S03","S04","S14"],q:"chunky wedge runway spring 2027",tags:["wedge","heel","capri","belt"],echo:"1970s hot pants and cork platform wedges"},
+    {key:"gold",name:"Gilded maximalism",momentum:"peaking",confidence:74,
+     thesis:"Head-to-toe gold, baroque beading and fringe. Party dressing comes back without irony.",
+     colors:[["Gilt","#C9A24A"],["Old gold","#8E6E2A"],["Hibiscus","#D9384A"],["Ink","#1E1E24"]],
+     pieces:["Gold lamé set","Beaded evening top","Fringe bag","Statement collar"],
+     brands:["Saint Laurent","Gucci","McQueen","Zimmermann","Chanel","The Row"],
+     why:"Gold and beading appeared across Paris and Milan. Big statements tend to peak fast, so confidence is lower.",evidence:["S12","S20"],q:"gold runway spring 2027",tags:["gold","gilded","beaded","lamé"],echo:"1980s gold lamé and late-1920s beaded evening wear"},
+    {key:"print",name:"Holiday print clash",momentum:"emerging",confidence:71,
+     thesis:"Aloha shirts, zebra and graphic prints worn together on purpose.",
+     colors:[["Waterfall","#3CA9A0"],["Langoustino","#CB6D55"],["Lavender Oil","#B6A8C8"],["Daiquiri","#DCE58A"]],
+     pieces:["Camp-collar aloha shirt","Zebra skirt","Graphic tee","Mixed-print set"],
+     brands:["Loro Piana","Miu Miu","Loewe","Polo Ralph Lauren","Jil Sander"],
+     why:"Graphic prints are up 53% and zebra searches 23%, with clashing prints at four major houses.",evidence:["S08","S16","S19"],q:"aloha print runway 2027",tags:["print","clash","zebra","aloha"],echo:"1950s resort shirts and 1980s print-on-print"}
+  ]
+};
+
+
+const FW27 = {
+  title:"Foresight outlook", by:"Foresight editors", at:"2026-11-09T12:00:00",
+  trends:[
+    {key:"plum",name:"Plum and lilac",momentum:"rising",confidence:70,
+     thesis:"Purple becomes fall's dark neutral, from plum fur to lilac knits and mauve velvet.",
+     colors:[["Plum","#7B5470"],["Lilac","#B8A3C9"],["Mauve","#D6C4D9"],["Aubergine","#4A2E3E"]],
+     pieces:["Plum fur jacket","Lilac mohair knit","Mauve velvet","Metallic lilac shoe"],
+     brands:["Chanel","Longchamp","Miu Miu"],
+     why:"Bruised purples showed at Chanel, Longchamp and Miu Miu for SS27, and Pantone's SS27 list includes Lavender Oil. Purple tends to deepen as the seasons turn.",
+     evidence:["S13","S11"],tags:["plum","lilac"],echo:"1970s plum velvet and Victorian mauve"},
+    {key:"sash",name:"The sash",momentum:"rising",confidence:68,
+     thesis:"The waist becomes the focal point: wide obi belts, oversized bows and tasseled ties layered over coats and dresses.",
+     colors:[["Ivory","#EDE3CF"],["Oxblood","#7E1E2C"],["Lilac","#A88AA6"],["Navy","#2F3A55"]],
+     pieces:["Obi belt","Oversized bow sash","Tasseled velvet tie","Wrap belt over a coat"],
+     brands:[],
+     why:"Buckle belt searches are up 100% for SS27. As belts get bigger, Foresight expects them to soften into wraps and sashes for fall.",
+     evidence:["S04"],tags:["sash"],echo:"1980s obi belts and 1950s cinched waists"},
+    {key:"satin",name:"Liquid satin",momentum:"emerging",confidence:64,
+     thesis:"Satin moves from the slip dress to outerwear: long blush coats and blouses worn like everyday tailoring.",
+     colors:[["Blush","#E9B9BE"],["Rose","#C98A93"],["Pearl","#F3E1DA"],["Cocoa","#6D4C3F"]],
+     pieces:["Satin duster coat","Satin bow blouse","Satin trousers","Satin over denim"],
+     brands:[],
+     why:"Blush pink is up 61% and delicate layers ran through the SS27 shows. Foresight expects that softness to carry into fall in a heavier, glossier fabric.",
+     evidence:["S07","S09"],tags:["satin"],echo:"1930s bias-cut satin and late-1990s satin slip coats"},
+    {key:"tapestry",name:"Tapestry and paisley",momentum:"emerging",confidence:58,
+     thesis:"Heritage pattern comes back: carpet-bag florals, paisley jackets and plaid with oversized buttons.",
+     colors:[["Navy","#3A3F57"],["Bronze","#8C6B3E"],["Rust","#B4553A"],["Parchment","#D9C9A2"]],
+     pieces:["Tapestry bag","Paisley jacket","Plaid skirt","Fringe trim"],
+     brands:["Polo Ralph Lauren","Prada","Marni","Jil Sander"],
+     why:"Graphic prints are up 53% and clashing prints showed at four major houses for SS27. For fall, Foresight expects the clash to turn richer and older: tapestry, paisley and plaid.",
+     evidence:["S08","S19","S22"],tags:["tapestry","paisley"],echo:"1960s and 70s paisley and Victorian carpet bags"},
+    {key:"leather",name:"Leather tailoring",momentum:"emerging",confidence:52,
+     thesis:"Leather gets dressed up: fitted coats, buttoned jackets and sculpted waists instead of the biker jacket.",
+     colors:[["Ink blue","#3E5F8F"],["Black","#141210"],["Cognac","#B06A3B"],["Navy","#2A3550"]],
+     pieces:["Leather car coat","Fitted leather jacket","Cognac leather bag","Leather pencil skirt"],
+     brands:[],
+     why:"Sport is meeting tailoring for SS27, and plastics and PVC showed at Chloé, Ferragamo, Maison Margiela and Prada. Foresight expects that shine to move into leather for fall. The signal is indirect, so confidence is lower.",
+     evidence:["S01","S18"],tags:["leather"],echo:"1970s leather trench coats and 1990s leather blazers"}
+  ]
+};
+const SS28 = {"title": "Foresight outlook", "by": "Foresight editors", "at": "2026-12-02T12:00:00", "trends": [{"name": "Blue takes over", "momentum": "rising", "confidence": 62, "thesis": "After two seasons of green, blue becomes the colour you build a wardrobe on, from sky to cornflower to Princess Blue.", "colors": [["Luminous blue", "#4F7DD9"], ["Cornflower", "#7A9BD6"], ["Sky", "#BFD6EE"], ["Princess Blue", "#00539C"]], "pieces": ["Cornflower slip dress", "Blue head-to-toe suit", "Chambray shirting", "Sky-blue sandal"], "brands": [], "why": "WGSN and Coloro named Luminous Blue the Colour of the Year 2027, and Princess Blue sat in Pantone's SS27 top ten. A colour of the year usually peaks in stores about a year later.", "evidence": ["S23", "S11"], "tags": ["blue", "denim"], "echo": "1960s space-age sky blue and late-1990s ice blue", "q": "cornflower blue runway"}, {"name": "Lace by day", "momentum": "peaking", "confidence": 58, "thesis": "Sheer lace leaves the evening and lands in daywear: lace skirts with knits, chiffon over denim, lingerie details at the office.", "colors": [["Antique white", "#F2EBDD"], ["Blush", "#EBC3C0"], ["Ecru", "#E4D8C2"], ["Black", "#1E1B1A"]], "pieces": ["Lace midi skirt", "Chiffon blouse", "Lace-trim camisole", "Sheer layer over denim"], "brands": ["Givenchy", "Prada", "Tom Ford"], "why": "Lace and chiffon adoption is already up 45% and bras as tops showed at Givenchy, Prada and Tom Ford. Two years on, the look softens into everyday wear.", "evidence": ["S09", "S17"], "tags": ["lace", "sheer"], "echo": "Edwardian whites and 1970s Victoriana", "q": "lace daywear outfit"}, {"name": "Surreal accessories", "momentum": "emerging", "confidence": 55, "thesis": "Accessories turn witty and sculptural: object-shaped heels, clear PVC bags and earrings that look like little artworks.", "colors": [["Clear", "#E8EEF0"], ["Lobster red", "#C8402E"], ["Gold", "#C9A23A"], ["Black", "#1E1B1A"]], "pieces": ["Sculptural heel", "PVC bag", "Trompe-l'oeil print", "Object earrings"], "brands": ["Chloé", "Ferragamo", "Maison Margiela", "Prada"], "why": "Sculptural heel searches are up 137%, and plastic and PVC showed at Chloé, Ferragamo, Margiela and Prada. Novelty accessories tend to grow once the shapes go mainstream.", "evidence": ["S04", "S18"], "tags": ["surrealist", "sculptural"], "echo": "1930s Schiaparelli surrealism", "q": "surrealist accessories fashion"}, {"name": "Short and sporty", "momentum": "rising", "confidence": 52, "thesis": "Hemlines climb: hot pants, capris and culottes worn with ballet flats and windbreakers for a light, sporty spring.", "colors": [["Off white", "#F1EEE6"], ["Sunshine", "#F4C542"], ["Navy", "#2F3A55"], ["Dolphin grey", "#7E8287"]], "pieces": ["Hot pants", "Capri trouser", "Culottes", "Ballet flat"], "brands": [], "why": "Hot pants lead short silhouettes in market adoption (+294%) and searches for capris and culottes are up 143%, which points to a second, broader season of short shapes.", "evidence": ["S02", "S03", "S01"], "tags": ["track", "sportswear"], "echo": "Late-1950s capris and 1970s hot pants", "q": "capri pants outfit spring"}, {"name": "Resort print clash", "momentum": "emerging", "confidence": 50, "thesis": "Holiday prints get louder: aloha shirts mixed with stripes, florals and zebra in one look.", "colors": [["Hibiscus", "#D9384A"], ["Waterfall", "#3CA9A0"], ["Anise Flower", "#F1E2A9"], ["Zebra black", "#1E1B1A"]], "pieces": ["Aloha shirt", "Print-on-print set", "Zebra skirt", "Silk scarf as top"], "brands": ["Loro Piana", "Miu Miu", "Loewe"], "why": "Hawaiian prints showed at Loro Piana, Miu Miu and Loewe, graphic prints are up 53% and clashing prints ran from Chanel to Jil Sander.", "evidence": ["S16", "S08", "S19"], "tags": ["print", "prints"], "echo": "1950s resort wear and 1980s print-on-print", "q": "print clash outfit"}]};
+const FW28 = {"title": "Foresight outlook", "by": "Foresight editors", "at": "2026-12-02T12:00:00", "trends": [{"name": "Gilded after dark", "momentum": "rising", "confidence": 52, "thesis": "Gold and baroque beading move into fall evenings: gilded jackets, beaded collars and heavy gold jewellery.", "colors": [["Antique gold", "#B08D3C"], ["Bronze", "#8C5A2B"], ["Black", "#1E1B1A"], ["Bordeaux", "#6B1F2A"]], "pieces": ["Beaded collar", "Gold brocade jacket", "Chunky gold cuff", "Gilded evening bag"], "brands": ["Saint Laurent", "Gucci", "McQueen", "Chanel", "Celine"], "why": "Head-to-toe gold at Saint Laurent, Gucci and McQueen and baroque beading at Chanel and Celine set up a richer, darker version for fall.", "evidence": ["S12", "S20"], "tags": ["gilded", "gold", "museum"], "echo": "1980s Lacroix and Byzantine revival", "q": "gold baroque fashion evening"}, {"key": "leather", "name": "Soft leather", "momentum": "rising", "confidence": 48, "thesis": "Leather loses its edge: supple brown suiting, suede trench coats and leather worn tonal, head to toe.", "colors": [["Cocoa", "#6D4C3F"], ["Tobacco", "#8A5A33"], ["Caramel", "#B07A45"], ["Oxblood", "#7E1E2C"]], "pieces": ["Suede trench", "Leather midi skirt", "Tonal leather suit", "Soft leather tote"], "brands": ["Celine", "Akris", "Stella McCartney"], "why": "Colour drenching at Celine, Akris and Stella McCartney points toward one-material, one-colour looks, and leather is the natural fall fabric for it.", "evidence": ["S15"], "tags": ["leather"], "echo": "1970s suede and Halston", "q": "brown leather outfit fall"}, {"key": "tapestry", "name": "Tapestry coats", "momentum": "emerging", "confidence": 45, "thesis": "Heritage textiles become outerwear: tapestry jackets, paisley coats and carpet-like weaves worn with plain black.", "colors": [["Rust", "#9E4A2B"], ["Ochre", "#C1913D"], ["Forest", "#24493A"], ["Plum", "#5A3550"]], "pieces": ["Tapestry jacket", "Paisley coat", "Brocade skirt", "Fringed shawl"], "brands": [], "why": "Clashing prints and a return to skirts and check point to richer, older-looking textiles once the weather turns.", "evidence": ["S19", "S22"], "tags": ["tapestry", "paisley"], "echo": "1976 Saint Laurent Ballets Russes collection", "q": "tapestry jacket fashion"}, {"name": "Quiet plaid", "momentum": "rising", "confidence": 50, "thesis": "Plaid and check go polished: pleated plaid skirts, checked coats and tartan in muted tones.", "colors": [["Camel", "#B89A6E"], ["Navy", "#2F3A55"], ["Moss", "#5E6B45"], ["Cream", "#EDE3CF"]], "pieces": ["Pleated plaid skirt", "Checked coat", "Tartan scarf", "Kilt-pin detail"], "brands": ["Prada", "Marni", "Tory Burch", "Jean Paul Gaultier"], "why": "Skirts were everywhere for SS27 at Prada, Marni and Tory Burch, with plaid and check at Jean Paul Gaultier and Marni. Check usually comes back stronger in fall.", "evidence": ["S22"], "tags": ["plaid", "check"], "echo": "1990s preppy plaid", "q": "plaid skirt outfit"}, {"name": "Clay and cocoa", "momentum": "emerging", "confidence": 44, "thesis": "Earthy browns replace black as the fall basic: clay knits, chocolate tailoring and terracotta accessories.", "colors": [["Clay", "#B5715A"], ["Cocoa", "#5C3B2E"], ["Terracotta", "#C0603E"], ["Sand", "#D9C4A5"]], "pieces": ["Chocolate tailoring", "Clay knit", "Terracotta bag", "Brown suede boot"], "brands": [], "why": "Clay is one of WGSN and Coloro's SS27 key colours. Earth tones often carry over into fall and deepen.", "evidence": ["S23"], "tags": ["brown", "clay"], "echo": "1990s minimalism in chocolate brown", "q": "chocolate brown outfit"}]};
+const SS29 = {"title": "Foresight outlook", "by": "Foresight editors", "at": "2026-12-02T12:00:00", "trends": [{"name": "Strategic joy", "momentum": "emerging", "confidence": 45, "thesis": "Bright colour worn on purpose: orange, pink and yellow as a deliberate choice to feel hopeful.", "colors": [["Energy Orange", "#F2683A"], ["Pop Pink", "#E86A9E"], ["Sunshine", "#F4C542"], ["Luminous blue", "#4F7DD9"]], "pieces": ["Bright knit set", "Colour-block dress", "Candy-coloured bag", "Pink tailoring"], "brands": [], "why": "WGSN's Future Consumer 2027 names Strategic Joy as a key emotion, and sunshine yellow and orange each passed 2 million TikTok views. Big moods like this take a few years to reach stores.", "evidence": ["S24", "S07", "S23"], "tags": ["colour", "color"], "echo": "1960s mod optimism", "q": "colorful outfit joy fashion"}, {"name": "Made by hand", "momentum": "rising", "confidence": 50, "thesis": "As AI spreads, visible craft becomes a luxury: hand beading, crochet, woven bags and pieces that show the maker.", "colors": [["Raffia", "#D8C08F"], ["Ecru", "#E4D8C2"], ["Terracotta", "#C0603E"], ["Olive", "#6B6B3A"]], "pieces": ["Hand-beaded top", "Crochet dress", "Woven bag", "Ceramic jewellery"], "brands": ["Chanel", "The Row", "Loewe", "Celine"], "why": "WGSN's Suspicious Optimism describes consumers who are wary of tech and AI, and baroque beading at Chanel, The Row, Loewe and Celine already shows the craft side.", "evidence": ["S24", "S20"], "tags": ["details", "beading"], "echo": "1970s craft revival", "q": "handmade crochet fashion"}, {"name": "The undone uniform", "momentum": "emerging", "confidence": 42, "thesis": "Comfort with intent: slept-in shirting, slouchy knits and drawstring trousers that look relaxed, not sloppy.", "colors": [["Oatmeal", "#D9CBB4"], ["Stone", "#B7AFA3"], ["Washed blue", "#9DB3C8"], ["White", "#F6F3EE"]], "pieces": ["Oversized shirt", "Drawstring trouser", "Slouchy knit", "Flat mule"], "brands": ["Miu Miu"], "why": "Deliberately rumpled dressing at Julie Kegels, August Barron and Miu Miu matches WGSN's Witherwill mood, the wish for a break from responsibility.", "evidence": ["S21", "S24"], "tags": ["rumpled", "denim"], "echo": "Early-1990s grunge and slacker ease", "q": "relaxed oversized shirt outfit"}, {"name": "Museum dressing", "momentum": "emerging", "confidence": 38, "thesis": "Clothes treated like collectible art: painterly prints, sculptural shapes and one-of-a-kind pieces.", "colors": [["Gallery white", "#F2EFE9"], ["Old master brown", "#5B4030"], ["Gold leaf", "#C9A23A"], ["Ultramarine", "#2A3F8F"]], "pieces": ["Painterly print dress", "Sculptural jacket", "Statement brooch", "Art-object bag"], "brands": [], "why": "Baroque beading and head-to-toe gold suggest a taste for ornate, art-like clothes that could become more personal and collectible over time.", "evidence": ["S20", "S12"], "tags": ["museum", "surrealist"], "echo": "1980s art-to-wear movement", "q": "art inspired fashion museum"}, {"name": "Water and light", "momentum": "emerging", "confidence": 35, "thesis": "Iridescent and see-through finishes: clear plastics, pearlescent fabrics and watery blues.", "colors": [["Pearl", "#EEE7DC"], ["Aqua", "#8FCBCB"], ["Waterfall", "#3CA9A0"], ["Clear", "#E8EEF0"]], "pieces": ["Iridescent slip", "Clear PVC shoe", "Pearl-finish trench", "Glass-bead jewellery"], "brands": ["Chloé", "Ferragamo", "Maison Margiela", "Prada"], "why": "PVC at Chloé, Ferragamo, Margiela and Prada and the move toward blue could combine into lighter, more reflective materials.", "evidence": ["S18", "S23", "S11"], "tags": ["iridescent", "sheer"], "echo": "Y2K iridescence", "q": "iridescent fashion runway"}]};
+const OUTLOOKS={"ss27-womenswear":OUTLOOK,"fw27-womenswear":FW27,"ss28-womenswear":SS28,"fw28-womenswear":FW28,"ss29-womenswear":SS29};
+
+/* ---------------- helpers ---------------- */
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okHex = h => /^#[0-9a-f]{6}$/i.test(h||"") ? h : "#999999";
+const ls = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fmtDate = iso => { try{return new Date(iso).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}catch(e){return ""} };
+const seasonName = k => (SEASONS.find(s=>s.k===k)||{name:k}).name;
+const blobUrl = id => "images/"+encodeURIComponent(id)+".jpg";
+const sampleCopy = c => ({not_granted:"Foresight needs your OK to use Claude. Allow it when asked, then try again.",
+  rate_limited:"Too many requests just now. Wait a minute and try again.",cancelled:"Stopped.",
+  prompt_too_large:"That's too much to read at once. Try fewer photos.",images_unavailable:"Photo reading isn't available in this view.",
+  invalid_json:"The answer came back garbled. Try again.",session_expired:"Your session expired. Reload the page and sign in."}[c] || "Foresight couldn't finish that. Try again in a moment.");
+
+/* ---------------- capabilities ---------------- */
+let sample=null, db=null, user=null, assets=null, me=null, isOwner=false;
+const names = {};
+const STATIC_BOARDS = [{"id":"fw27-satin","trend":"satin","title":"Liquid satin","tags":["satin"],"images":["304b971c8aedfe031e943041f6002271","dbf31ccd26db2b1b3122f25c9a0670ad","6927c0baef6e7d9c1a29eba4adf50a6c","d173361074099a6a2860a0b531580622","d569f071a2068b827f196bf0fbfa4ce2","185bcff0dd5c761edb5bbc244a20ec57"],"at":"2026-11-09T21:45:00.000Z"},{"id":"fw27-sash","trend":"sash","title":"The sash","tags":["sash"],"images":["94d3967acfc5cf948d02ee41aca37b13","6529a9fc9bbc44d68f2c4520ebcaa26b","fc025cab89ddcf7833b49254da2c118b","1f126636a89f8b57fa462a2abbaa7682"],"at":"2026-11-09T21:44:00.000Z"},{"id":"fw27-plum","trend":"plum","title":"Plum and lilac","tags":["plum","lilac"],"images":["ea69635f86192b2ad81f2679d574dbde","f8e3d602d39e76ad5c7390e8c9601387","fc025cab89ddcf7833b49254da2c118b","11ef62e713b7346f2f4570551c46c8b5"],"at":"2026-11-09T21:43:00.000Z"},{"id":"fw27-leather","trend":"leather","title":"Leather tailoring","tags":["leather"],"images":["769e5174b256a5d3290de849479ecb43","eb547a6c7be5f33e30f44b03baea185c","872b406ff254a76bb235f087b7aa1289","df94970fc7c6fc70160b600c2c465def"],"at":"2026-11-09T21:42:00.000Z"},{"id":"fw27-tapestry","trend":"tapestry","title":"Tapestry and paisley","tags":["tapestry","paisley"],"images":["1c889bc728eda64a5c8dd6ac785ce299","ad2aa1a92369426a7968d05e2b2d0043","f721391edce0efbf83ad29d84f1e5b07","fe7c54332828c9c794cdd34130b87a7c","d46277b8c67b0432908177887ff86c9c","201d630c48d07fe4e45ede7f738a663b"],"at":"2026-11-09T21:41:00.000Z"},{"id":"trend-print","trend":"print","title":"Holiday print clash","tags":["print","clash","zebra","leopard"],"images":["7fc9e1d1492734e1fe95a1b0d1c5518e","a94a9c116922b4c598d2abdc94feb621","f66e82731837964e3176a08b9dac06aa","6b0efa37b44e4846afc9f04e31fb5df6","dbda190a8a474b3d7fc1e9276218c6a6"],"at":"2026-11-04T20:56:00.000Z"},{"id":"trend-sculpted","trend":"acc","title":"Accessories galore","tags":["wedge","heel","capri","belt"],"images":["6b4e4a30cf7e92429c77d63d1614ab2c","fd57fd6c3f4929a32c1c08030b6871d8","e15218781d9d378d7d7e4b86629de831","e268cd7072a5e854e8522361f9a7e78d","2b8f7b73bdcb615fe1ae4543f397d698","356bb02c127162165025452254cf87a0","ad2aa1a92369426a7968d05e2b2d0043","872b406ff254a76bb235f087b7aa1289","8f5cc6d249bec3e516ed0223f6ba8c36","11ef62e713b7346f2f4570551c46c8b5"],"at":"2026-11-04T20:51:00.000Z"},{"id":"trend-gold","trend":"gold","title":"Gilded maximalism","tags":["gold","beaded","fringe"],"images":["0610f8f066616296fbd1ba0a813b6a54","98a4ebad53b5c97e648ac7a3a1657c86","fbe7700578b7e28039c5ed4fc599638e","8e27b8d0787230758512d1bba03b5b27","5c9928e25ada3bac7a62886028f68d70","6927c0baef6e7d9c1a29eba4adf50a6c","1f126636a89f8b57fa462a2abbaa7682"],"at":"2026-11-04T20:44:00.000Z"},{"id":"trend-track","trend":"track","title":"Track meets tailoring","tags":["windbreaker","sportswear","nylon","tailoring"],"images":["db69360624ddb1af1780ef5fbd375e9c","f326a7601e07f3b0614e9a1138fdb5c6","de485a665a4c63e5ac27478be0e72334","52caddc0193effb00fa1e2e8a0654599"],"at":"2026-11-04T20:21:00.000Z"},{"id":"trend-sheer","trend":"sheer","title":"Sheer and undone","tags":["sheer","lace","chiffon"],"images":["7c7ca3d978208a2a580d75937b8d26df","3ec6e000d249ff245a6b2762ea661866","a2432a85118e8c845644c359d94d08b7","0094843793b8657864f34f0ebdc4b7e4","caf461510918a17f32aec6996555919d","7bdc803ca77509a526bc316a08d25f35","e102a59c799bff3284f7b73ced62765d","dbec0b25f7cf0f596e12fb3995c2aa11","5d1bda2863eada20df2baa065e264ce0"],"at":"2026-11-04T20:18:00.000Z"},{"id":"trend-green","trend":"green","title":"Green goes neutral","tags":["green","sage","olive"],"images":["a0650f61a0ef1ee997cd02671c0da29a","19e2283a5f84988ea2eb79cb112ad077","b76dca7e12ce49a32b90fde287148aa1","90fbae2a48024717d96e128bc9458d2a"],"at":"2026-11-04T20:10:00.000Z"},{"id":"seed-museum","title":"After dark at the museum","tags":["couture","sculptural","tulle","corset"],"images":["02510cce2f2a233500e83c133a35b84b","2c8ab672440716b3637c0f44530e8066","7f7d03299bc5186ac4e38c6596158a7f","1a9b94c7a64c3ca6a301ce6191b2c350","1b78292c0e13030209a6111c13641f57","3d7b8bfd950c2f52980c630fe882311c","074907a5f22503babd81de1832d53719","7e63e44d2f0c6e5fa74a2c914f51f739","97bf21f3bd707b04e8ca3e83966d15ed","59675acbdc722a28ed7adc29cba5de83","a4e210bdc9b2c0191c489112b674a58f"],"at":"2026-11-04T19:30:00.000Z"},{"id":"seed-gilded","title":"Gilded","tags":["gold","gilded","beaded","baroque"],"images":["bfdba19baef6d9264ef4abc7ea6ab257","6bf51e9ce86c76d02ca6271c413b23b3","cb7adaab19ba71cdc5029b80feeb0f9e","c814b15e78f51fa86b40b8f3d93514a6","5933ac07577acf777fbd7cc71a60b2d5"],"at":"2026-11-04T19:29:00.000Z"},{"id":"seed-lace","title":"Lace, sheer and soft","tags":["lace","sheer","chiffon","blush","bows"],"images":["239f9e969c0afb85c69bbd370daabc59","e1b7a4b73ed69bdafbe15bc259f11dd0","9830ab2cc6548968f94cf98628a39d24","bfff93d99d2ff406a291311b6db58335","8502d2335b83ea408ea81a7cd4d75c49","38df5623400308cada1e147b2b7425e7","a2a9a3be296ee1a20dbdc7352732e1e4"],"at":"2026-11-04T19:28:00.000Z"},{"id":"seed-print","title":"Print clash","tags":["print","floral","clash","leopard"],"images":["25273358674f28280138d9b10541a8b1","f2bf046b9b9a0d307d39fd2066a02693","f31076ce3deedf402e32939dfb993308","ca49861fdd2c3fa47859bdee9b183aae","dee2a8e752b1a5796629931863f594ba","468e219d038ddba34c8a3c529ef641db","b6888280c1e079961a1281afde8c04bd","c82c85ee6f1d4ccc446b48d363a87e8d"],"at":"2026-11-04T19:27:00.000Z"},{"id":"seed-surreal","title":"Surrealist dressing","tags":["surrealism","lobster","gloves","red"],"images":["19ecac5a26815de3c731416973eebf51","a608574b887de484efde7d28233fa29b","7a1445d21898642142e92a0baa81f3c9","ba7c17b3e7b54dbe7f7bf74451f89173"],"at":"2026-11-04T19:26:00.000Z"},{"id":"seed-denim","title":"Denim, every way","tags":["denim","tailoring","trouser","wide leg"],"images":["318fac6de06d37a3911518679ff45595","959ccd15398dcd6408b96845a9e6b3a9","179b69f2e040157a9bf683cd582f988b","971cc69e4a079448220dd3bb0e025d99","9d6f55ba37c140da017d7baa141c5011","4c98dccdd83911d9ca69c3efe6851a5c"],"at":"2026-11-04T19:25:00.000Z"},{"id":"seed-rooms","title":"Rooms I'd move into","tags":["interiors","architecture"],"images":["657a3e37e669c41b3f58f9b3a46db976","32a1380c19242247c550ea7b39cde5b2","c3655acdbe81f06ceb593f24fb22f0ee","02f18d3605f6fc6f3c75b12e69c09cdc","908e578af7fa48f0a8bad512d81f9f9d","13b994a41223fb0b2757312e212c777d"],"at":"2026-11-04T19:24:00.000Z"},{"id":"seed-small","title":"It's all in the details","tags":["color","night","details"],"images":["2c62a13b262dc54533c1756c6651ed52","c20663ec600308c95ee5e01fd353330f","3b0deb0b3cc6ea0a730b5749fc26f021","28c4c5d653cfbc23e1a9aba7bd8aaf35","cd588c7daf7de9be603dee8136500aec","f530f0ed6e74ea649a5d52138065e31a","f4d722702f3e90da3671c910959bda49","5a1bf730efd58edee3450fbab63eb15d"],"at":"2026-11-04T19:23:00.000Z"}];
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCFsveWpwAJMYLzExDXRB9WXMm2Q6ynIz0",
+  authDomain: "foresight-fefa5.firebaseapp.com",
+  projectId: "foresight-fefa5",
+  storageBucket: "foresight-fefa5.firebasestorage.app",
+  messagingSenderId: "939395672763",
+  appId: "1:939395672763:web:c678e24fd909e711ca979e"
+};
+const OWNER_EMAIL = "jubibrasil@gmail.com";
+let fbAuth=null, authUser=null;
+const caps = (async()=>{
+  if(typeof firebase==="undefined") return;
+  try{
+    firebase.initializeApp(FIREBASE_CONFIG);
+    fbAuth = firebase.auth(); db = firebase.firestore();
+    authUser = await new Promise(res=>{ const off=fbAuth.onAuthStateChanged(u=>{ off(); res(u); }); });
+    if(authUser){
+      me = authUser.uid;
+      isOwner = !!authUser.email && authUser.email.toLowerCase()===OWNER_EMAIL;
+      const name = authUser.displayName ? authUser.displayName.split(" ")[0] : "Someone";
+      names[me] = name;
+      db.doc("profiles/"+me).set({name},{merge:true}).catch(()=>{});
+    }
+  }catch(e){ db=null; }
+  renderAuth();
+})();
+async function signIn(){
+  if(!fbAuth) return;
+  try{ await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); location.reload(); }
+  catch(e){ if(e && e.code!=="auth/popup-closed-by-user" && e.code!=="auth/cancelled-popup-request") alert("Sign-in didn't work. Try again in a moment."); }
+}
+async function signOut(){ if(fbAuth){ await fbAuth.signOut(); location.reload(); } }
+function renderAuth(){
+  const el=document.getElementById("authbox"); if(!el) return;
+  if(!fbAuth){ el.innerHTML=""; return; }
+  el.innerHTML = authUser
+    ? `<span class="label">${esc(names[me]||"Signed in")}</span> <button class="linkbtn" type="button" id="signOutBtn">Sign out</button>`
+    : `<button class="linkbtn" type="button" id="signInBtn">Sign in</button>`;
+  const a=document.getElementById("signInBtn"), b=document.getElementById("signOutBtn");
+  if(a) a.onclick=signIn; if(b) b.onclick=signOut;
+}
+async function resolveNames(ids){
+  ids=[...new Set(ids.filter(Boolean))].filter(i=>!(i in names));
+  if(!db||!ids.length) return;
+  await Promise.all(ids.map(async id=>{ try{ const d=await db.doc("profiles/"+id).get(); names[id]=(d.exists&&d.data().name)||"Someone"; }catch(e){ names[id]="Someone"; } }));
+}
+const who = id => id===me ? "You" : (names[id]||"Someone");
+
+/* ---------------- routing ---------------- */
+let pendingBoard=null;
+const VIEWS=["forecast","signals","predictions","about"];
+function route(){
+  const h=(location.hash||"").slice(1); const v=VIEWS.includes(h)?h:"forecast";
+  ["forecast","signals","boards","predictions","about"].forEach(x=>{ const el=$("#v-"+x); if(el) el.hidden = x!==v; });
+  document.querySelectorAll("nav.tabs a").forEach(a=>{ if(a.dataset.view===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  if(v==="boards"){ if(pendingBoard){ const id=pendingBoard; pendingBoard=null; openBoard(id); } else closeBoard(); }
+}
+addEventListener("hashchange",route);
+
+/* ---------------- hero strip: latest inspo photos, or the palette until there are some ---------------- */
+const HERO_PALETTE=[["Raspberry","#A3305A","#FBF8F2"],["Olive Grove","#5E5B35","#F3EBDD"],["Golden Chamomile","#CDB46E","#141210"],
+  ["Deep Sage","#6F837D","#F3EBDD"],["Camel","#A87C4F","#F3EBDD"],["True Black","#141210","#F3EBDD"]];
+function renderHero(){
+  const el=$("#heroStrip"); if(!el) return;
+  const pics=[]; for(const b of boardsData){ if((b.images||[])[0]) pics.push({id:b.images[0],b}); if(pics.length>=6) break; }
+  if(pics.length>=3){
+    el.innerHTML=pics.map(p=>`<button class="tile" type="button" data-hero="${esc(p.b.id)}" aria-label="Open ${esc(p.b.title)}"><img src="${blobUrl(p.id)}" alt="" loading="lazy"></button>`).join("");
+  } else {
+    el.innerHTML=HERO_PALETTE.map(c=>`<a class="tile" href="#boards" style="background:${c[1]};color:${c[2]}"><span><small>THIS SEASON</small>${c[0]}</span></a>`).join("");
+  }
+}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-hero]"); if(!t) return; if(location.hash==="#boards") openBoard(t.dataset.hero); else { pendingBoard=t.dataset.hero; location.hash="boards"; }});
+
+/* ---------------- forecast ---------------- */
+let season = ls.get("fs-season","ss27"), cat = ls.get("fs-cat","womenswear");
+if(!CATS.some(c=>c[0]===cat)) cat="womenswear";
+let stored = {}; // forecasts from db, keyed season-cat
+let genCtl=null;
+
+function renderStrip(){
+  $("#seasons").innerHTML = SEASONS.map(s=>`<button class="day" type="button" data-k="${s.k}" aria-pressed="${s.k===season}"><span class="h">${s.h}</span><span class="s">${s.name}</span><span class="w">${s.w}</span></button>`).join("");
+  $("#cats").innerHTML = CATS.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===cat}">${l}</button>`).join("");
+}
+$("#seasons").addEventListener("click",e=>{const b=e.target.closest(".day"); if(!b) return; openTrend=null; season=b.dataset.k; ls.set("fs-season",season); renderStrip(); renderForecast();});
+$("#cats").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(!b) return; openTrend=null; cat=b.dataset.k; ls.set("fs-cat",cat); renderStrip(); renderForecast();});
+
+function currentForecast(){
+  const key=season+"-"+cat;
+  return OUTLOOKS[key] || stored[key] || null;
+}
+function trendPhotos(trend){
+  const out=[], seen=new Set(); const push=id=>{ if(id&&!seen.has(id)){ seen.add(id); out.push(id); } };
+  if(trend.key) for(const b of boardsData) if(b.trend===trend.key) (b.images||[]).forEach(push);
+  const want=new Set((trend.tags||[]).map(t=>String(t).toLowerCase().trim()).filter(Boolean));
+  if(want.size) for(const b of boardsData) if(!b.trend && (b.tags||[]).some(t=>want.has(String(t).toLowerCase().trim()))) (b.images||[]).forEach(push);
+  return out;
+}
+function communityPhotos(trend){ return trendPhotos(trend).slice(0,3); }
+function trendCard(t,i){
+  const all=trendPhotos(t), photos=all.slice(0,3);
+  const band = photos.length
+    ? `<div class="band photos">${photos.map(id=>`<img src="${blobUrl(id)}" alt="Community photo for ${esc(t.name)}" loading="lazy">`).join("")}</div>`
+    : `<div class="band" aria-hidden="true">${(t.colors||[]).map(c=>`<i style="background:${okHex(c[1])}"></i>`).join("")}</div>`;
+  const m=(t.momentum||"emerging").toLowerCase();
+  const conf=Math.max(0,Math.min(100,Math.round(t.confidence||0)));
+  const q=encodeURIComponent(t.q||t.name+" "+seasonName(season)+" runway");
+  const kv=(label,arr)=>arr&&arr.length?`<div><dt>${label}</dt><dd>${arr.map(esc).join(" · ")}</dd></div>`:"";
+  return `<article class="trend" data-i="${i}">${band}<div class="tbody">
+    <div class="trow"><span class="momentum m-${esc(m)}">${esc(m[0].toUpperCase()+m.slice(1))}</span><span class="label">${seasonName(season)}</span></div>
+    <h3>${esc(t.name)}</h3>
+    <p class="thesis">${esc(t.thesis)}</p>
+    <div class="meter"><span class="label">Likelihood</span><span class="bar"><span style="width:${conf}%"></span></span><span class="mono">${conf}%</span></div>
+    <dl class="kv">
+      <div><dt>Colors</dt><dd class="sw">${(t.colors||[]).map(c=>`<span><i style="background:${okHex(c[1])}"></i>${esc(c[0])}</span>`).join("")}</dd></div>
+      ${kv("Key pieces",t.pieces)}${kv("Seen at",t.brands)}${t.echo?`<div><dt>Last time</dt><dd>${esc(t.echo)}</dd></div>`:""}
+    </dl>
+    <p class="why">${esc(t.why)}</p>
+    ${(t.evidence||[]).length?`<div class="ev">${t.evidence.filter(id=>SIGNALS.some(s=>s.id===id)).map(id=>`<a href="#signals" data-sig="${id}">${id}</a>`).join("")}</div>`:""}
+    ${all.length?`<button class="btn small open-trend" type="button" data-i="${i}">See all ${all.length} photos</button>`:""}
+    <div class="look"><span class="label">See it</span>
+      <a href="https://www.pinterest.com/search/pins/?q=${q}" target="_blank" rel="noopener">Pinterest</a>
+      <a href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener">Runway photos</a>
+      <a href="https://www.vogue.com/fashion-shows" target="_blank" rel="noopener">Vogue Runway</a>
+    </div>
+  </div></article>`;
+}
+function renderForecast(){
+  const f=currentForecast();
+  const meta=$("#fmeta");
+  if(!f){
+    meta.innerHTML="";
+    $("#forecast").innerHTML=`<div class="empty"><span class="label">${seasonName(season)} · ${esc(CATS.find(c=>c[0]===cat)[1])}</span>
+      <h3>Coming soon</h3>
+      <p>The ${seasonName(season)} forecast is still taking shape. Foresight publishes new forecasts as each fashion month brings in fresh runway data.</p></div>`;
+    $("#gen").textContent="Generate forecast";
+    return;
+  }
+  const by = f.by || (f.author? who(f.author):"Foresight");
+  meta.innerHTML=`<span class="label">${esc(f.title||"Generated forecast")}</span><span class="status">${seasonName(season)} · ${esc(CATS.find(c=>c[0]===cat)[1])} · ${esc(by)} · ${fmtDate(f.at)}</span>`;
+  if(openTrend!=null && (f.trends||[])[openTrend]){ renderTrendDetail(f,openTrend); }
+  else { openTrend=null; $("#forecast").innerHTML=`<div class="trends">${(f.trends||[]).map((t,i)=>trendCard(t,i)).join("")}</div>`; }
+  $("#gen").textContent="Regenerate";
+}
+let openTrend=null;
+function renderTrendDetail(f,i){
+  const t=f.trends[i], all=trendPhotos(t);
+  const kv=(label,arr)=>arr&&arr.length?`<div><dt>${label}</dt><dd>${arr.map(esc).join(" · ")}</dd></div>`:"";
+  $("#forecast").innerHTML=`<div class="tdetail">
+    <button class="linkbtn" type="button" id="backTrend">← All ${esc(seasonName(season))} trends</button>
+    <div class="td-head"><div>
+      <span class="momentum m-${esc((t.momentum||"").toLowerCase())}">${esc((t.momentum||"")[0]?.toUpperCase()+(t.momentum||"").slice(1))} · ${Math.round(t.confidence||0)}% likely</span>
+      <h2>${esc(t.name)}</h2><p class="thesis">${esc(t.thesis)}</p></div>
+      <dl class="kv">
+        <div><dt>Colors</dt><dd class="sw">${(t.colors||[]).map(c=>`<span><i style="background:${okHex(c[1])}"></i>${esc(c[0])}</span>`).join("")}</dd></div>
+        ${kv("Key pieces",t.pieces)}${kv("Seen at",t.brands)}${t.echo?`<div><dt>Last time</dt><dd>${esc(t.echo)}</dd></div>`:""}
+      </dl></div>
+    <p class="why">${esc(t.why)}</p>
+    ${all.length?`<div class="masonry">${all.map(id=>`<figure><img src="${blobUrl(id)}" alt="Photo for ${esc(t.name)}" loading="lazy"></figure>`).join("")}</div>`:`<div class="empty"><h3>No photos yet</h3><p>Add images for this trend and they'll show up here.</p></div>`}
+  </div>`;
+  $("#backTrend").onclick=()=>{ openTrend=null; renderForecast(); const y=$("#forecast").getBoundingClientRect().top+scrollY-80; scrollTo({top:y}); };
+}
+$("#forecast").addEventListener("click",e=>{
+  const b=e.target.closest(".open-trend"); if(!b) return;
+  openTrend=+b.dataset.i; renderForecast(); const y=$("#forecast").getBoundingClientRect().top+scrollY-80; scrollTo({top:y});
+});
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-sig]"); if(!a) return; e.preventDefault(); location.hash="signals"; setTimeout(()=>{const el=document.getElementById(a.dataset.sig); if(el){el.scrollIntoView({block:"center"}); el.focus();}},30);});
+
+function forecastPrompt(){
+  const catName=CATS.find(c=>c[0]===cat)[1];
+  return `You are Foresight, a fashion trend forecaster. Today is 4 November 2026. Spring/Summer 2027 shows have finished.
+Forecast the ${catName} trends for ${seasonName(season)} (${SEASONS.find(s=>s.k===season).out}).
+
+Base the forecast on these real signals. Cite them by id in "evidence". Extrapolate forward for later seasons: say what grows, what mutates, what fades. Keep confidence honest: roughly 60-90 for SS27, 45-75 for FW27, 35-65 for SS28, 25-55 for FW28 and SS29, and lower when signals are thin for ${catName}.
+${SIGNALS.map(s=>`${s.id} [${SRC[s.src].n}] ${s.num}: ${s.text}`).join("\n")}
+Pantone SS27 runway colors: ${PANTONE.map(p=>p[0]+" "+p[1]).join(", ")}.
+
+Only list designers in "brands" that appear in the signals above, or leave it empty. Do not invent statistics.
+Return JSON only, in this exact shape, with 5 or 6 trends:
+{"trends":[{"name":"2-4 word trend name","momentum":"emerging|rising|peaking|fading","confidence":0-100,"thesis":"one sentence","colors":[["color name","#RRGGBB"]] (3-5),"pieces":["key item"] (3-5),"brands":["designer"],"echo":"the last era this look came around, e.g. 1970s cork wedges","why":"one or two sentences explaining the data","evidence":["S01"],"q":"short image search phrase","tags":["3-6 single lowercase words naming the key fabric, item, color or print, e.g. lace, denim, gold, skirt"]}]}`;
+}
+$("#gen").addEventListener("click",async()=>{
+  await caps;
+  if(!sample){ showForecastNote("Generating needs Claude. Open Foresight while signed in to Claude to generate forecasts."); return; }
+  genCtl=new AbortController();
+  const btn=$("#gen"), stop=$("#stop"); btn.disabled=true; stop.hidden=false;
+  $("#fmeta").innerHTML=`<span class="status">Reading the runway notes and looking ahead to ${seasonName(season)}… this takes up to a minute.</span>`;
+  try{
+    const out = await sample.json(forecastPrompt(),{signal:genCtl.signal,modelTier:"default",cache:false});
+    if(!out||!Array.isArray(out.trends)||!out.trends.length) throw {code:"invalid_json"};
+    const doc={title:"Generated forecast",season,cat,trends:out.trends.slice(0,6),author:me||null,at:new Date().toISOString()};
+    const key=season+"-"+cat; stored[key]=doc;
+    if(db){ try{ await db.doc("forecasts/"+key).set(doc); }catch(e){} }
+    renderForecast();
+  }catch(e){ renderForecast(); showForecastNote(sampleCopy(e&&e.code)); }
+  finally{ btn.disabled=false; stop.hidden=true; genCtl=null; }
+});
+$("#stop").addEventListener("click",()=>genCtl&&genCtl.abort());
+function showForecastNote(t){ $("#fmeta").innerHTML=`<span class="status">${esc(t)}</span>`; }
+
+/* ---------------- signals ---------------- */
+const STAT_LABEL={S01:"Funnel-neck windbreakers",S02:"Hot pants",S03:"Capri searches",S04:"Sculptural heel searches",S05:"Low buns",S06:"Peplum",S07:"Blush pink",S08:"Graphic prints",S09:"Lace and chiffon"};
+const MOMENTS={S10:["Green as a neutral","Chanel, Prada, Loewe"],S12:["Head-to-toe gold","Saint Laurent, Gucci, McQueen"],S13:["Bruised purples","Chanel, Longchamp, Miu Miu"],S14:["Chunky wedges","Chloé, Elie Saab, Westwood"],S15:["Colour drenching","Celine, Akris, Stella McCartney"],S16:["Aloha prints","Loro Piana, Miu Miu, Loewe"],S17:["Bras as tops","Givenchy, Prada, Tom Ford"],S18:["Plastics and PVC","Chloé, Ferragamo, Margiela"],S19:["Clashing prints","Ralph Lauren, Chanel, Prada"],S20:["Baroque beading","Chanel, The Row, Loewe"],S21:["Rumpled on purpose","Julie Kegels, Miu Miu"],S22:["Skirts everywhere","Prada, Marni, Tory Burch"]};
+function renderSignals(){
+  $("#wgsncol").innerHTML=WGSN_COLOURS.map(p=>`<div class="chipcard"><i style="background:${p[2]}"></i><div><b>${p[0]}</b><span>Coloro ${p[1]}</span></div></div>`).join("");
+  $("#pantone").innerHTML=PANTONE.map(p=>`<div class="chipcard"><i style="background:${p[2]}"></i><div><b>${p[0]}</b><span>${p[1]} TCX</span></div></div>`).join("");
+  const byId=Object.fromEntries(SIGNALS.map(x=>[x.id,x]));
+  $("#stats").innerHTML=Object.keys(STAT_LABEL).map(id=>`<div class="stat" id="${id}" tabindex="-1" title="${esc(byId[id].text)}"><span class="sn">${esc(byId[id].num)}</span><span class="sl">${esc(STAT_LABEL[id])}</span><span class="sid">${id}</span></div>`).join("");
+  $("#moments").innerHTML=Object.keys(MOMENTS).map(id=>`<div class="mom" id="${id}" tabindex="-1" title="${esc(byId[id].text)}"><b>${esc(MOMENTS[id][0])}</b><span>${esc(MOMENTS[id][1])}</span></div>`).join("");
+  $("#mood").innerHTML=[["Strategic joy","Choosing hope on purpose"],["Witherwill","Wanting a break from responsibility"],["Suspicious optimism","Hopeful, but wary of tech and AI"]].map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join("");
+  $("#srcline").innerHTML="Sources: "+Object.values(SRC).map(x=>`<a href="${x.u}" target="_blank" rel="noopener">${esc(x.n)}</a>`).join(" · ");
+}
+
+function renderEchoes(){
+  const el=$("#echoes"); if(!el) return;
+  const rows=[...OUTLOOK.trends.map(t=>[t,"ss27"]),...FW27.trends.map(t=>[t,"fw27"])].filter(([t])=>t.echo);
+  el.innerHTML=rows.map(([t,k])=>`<div class="echo"><span class="then">${esc(t.echo)}</span><span class="arr" aria-hidden="true">→</span><span class="nowt">${esc(t.name)}, ${seasonName(k)}</span></div>`).join("");
+}
+
+/* ---------------- boards ---------------- */
+let boardsData=[], openBoardId=null;
+function canWrite(){ return !!db && !!me; }
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
+let ifilter="all", saved={}, saveBusy=false;
+const isSaved=id=>!!saved[id];
+const heartBtn=(id,bid,cls="")=>`<button class="heart ${cls}" type="button" data-save="${esc(id)}" data-board="${esc(bid)}" aria-pressed="${isSaved(id)}" aria-label="${isSaved(id)?"Remove from saved":"Save"}">${HEART}</button>`;
+function renderBoards(){
+  const wall=$("#wall"), list=$("#boards");
+  wall.hidden = ifilter==="boards"; list.hidden = ifilter!=="boards";
+  if(!boardsData.length){
+    wall.innerHTML=`<div class="empty"><h3>Nothing here yet</h3><p>Start the first board: upload outfits, colors, textures, anything that inspires you.</p></div>`;
+    list.innerHTML=""; wall.hidden=false; return;
+  }
+  if(ifilter==="boards"){
+    list.innerHTML=boardsData.map(b=>{
+      const imgs=(b.images||[]).slice(0,3);
+      const cells=[0,1,2].map(i=>imgs[i]?`<img src="${blobUrl(imgs[i])}" alt="" loading="lazy">`:`<i style="background:${okHex((b.colors||[])[i]||"#e2e2de")}"></i>`).join("");
+      return `<button class="bcard" type="button" data-id="${esc(b.id)}"><div class="mosaic">${cells}</div>
+        <div class="bmeta"><b>${esc(b.title)}</b><span>${(b.images||[]).length} photos · ${esc(b.by||who(b.author))}</span>
+        ${(b.colors||[]).length?`<div class="dots">${b.colors.map(c=>`<i style="background:${okHex(c)}"></i>`).join("")}</div>`:""}</div></button>`;
+    }).join("");
+    return;
+  }
+  let pins=[]; for(const b of boardsData) for(const id of (b.images||[])) pins.push({id,b});
+  if(ifilter==="saved") pins=pins.filter(p=>isSaved(p.id));
+  if(!pins.length){ wall.innerHTML=`<div class="empty"><h3>No saves yet</h3><p>Tap the heart on any photo to keep it here.</p></div>`; return; }
+  wall.innerHTML=`<div class="wall">${pins.map(p=>`<figure class="pin"><button class="open" type="button" data-id="${esc(p.b.id)}"><img src="${blobUrl(p.id)}" alt="From ${esc(p.b.title)}" loading="lazy"></button>
+    <figcaption><span>${esc(p.b.title)}</span>${heartBtn(p.id,p.b.id)}</figcaption></figure>`).join("")}</div>`;
+}
+$("#ifilter").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(!b) return; ifilter=b.dataset.f; document.querySelectorAll("#ifilter .chip").forEach(c=>c.setAttribute("aria-pressed",c===b)); renderBoards();});
+$("#wall").addEventListener("click",e=>{const o=e.target.closest("button.open"); if(o) openBoard(o.dataset.id);});
+document.addEventListener("click",async e=>{
+  const h=e.target.closest("[data-save]"); if(!h) return;
+  await caps; if(!canWrite()){ needSignIn("#boards-note"); return; } if(saveBusy) return; saveBusy=true;
+  const next={...saved}; if(next[h.dataset.save]) delete next[h.dataset.save]; else next[h.dataset.save]=h.dataset.board;
+  saved=next; renderBoards(); if(openBoardId) renderBoardView();
+  try{ await db.doc("saved/"+me).set({ids:saved}); }catch(e){}
+  saveBusy=false;
+});
+$("#boards").addEventListener("click",e=>{const b=e.target.closest(".bcard"); if(b) openBoard(b.dataset.id);});
+function closeBoard(){ openBoardId=null; $("#board-view").hidden=true; $("#boards-list").hidden=false; }
+function openBoard(id){ openBoardId=id; $("#boards-list").hidden=true; $("#board-view").hidden=false; renderBoardView(); scrollTo({top:0}); }
+function renderBoardView(){
+  const b=boardsData.find(x=>x.id===openBoardId); const v=$("#board-view");
+  if(!b){ closeBoard(); return; }
+  const mine = me && (b.author===me || isOwner);
+  const r=b.reading;
+  v.innerHTML=`<div class="boardview">
+    <div><button class="linkbtn" type="button" id="backB">← Back to inspo</button></div>
+    <div class="bv-head"><div><span class="label">${esc(b.by||who(b.author))} · ${fmtDate(b.at)}</span>
+      <h2>${esc(b.title)}</h2>${b.note?`<p style="margin:8px 0 0;max-width:60ch">${esc(b.note)}</p>`:""}
+      ${(b.tags||[]).length?`<div class="chips" style="margin-top:10px">${b.tags.map(t=>`<span class="chip" aria-pressed="false">${esc(t)}</span>`).join("")}</div>`:""}</div>
+      <div class="actions"><button class="btn ghost small" type="button" id="readB">${r?"Spot the trends again":"Spot the trends"}</button>${mine?`<button class="btn ghost small" type="button" id="delB">Delete</button>`:""}</div></div>
+    ${(b.colors||[]).length?`<div class="band" style="height:56px;border-radius:6px;overflow:hidden">${b.colors.map(c=>`<i style="background:${okHex(c)}"></i>`).join("")}</div>`:""}
+    <div id="readout">${r?readoutHtml(r):""}</div>
+    <div class="masonry">${(b.images||[]).map(id=>`<figure><img src="${blobUrl(id)}" alt="Photo on ${esc(b.title)}" loading="lazy">${heartBtn(id,b.id,"float")}</figure>`).join("")}</div>
+    <div id="delConfirm"></div>
+  </div>`;
+  $("#backB").onclick=()=>{closeBoard();};
+  $("#readB").onclick=()=>readBoard(b);
+  if(mine) $("#delB").onclick=()=>{ $("#delConfirm").innerHTML=`<div class="notice">Delete "${esc(b.title)}" for everyone? <button class="btn small" type="button" id="delYes">Delete board</button> <button class="btn ghost small" type="button" id="delNo">Keep it</button></div>`;
+    $("#delNo").onclick=()=>$("#delConfirm").innerHTML=""; $("#delYes").onclick=async()=>{ try{ await db.doc("boards/"+b.id).delete(); closeBoard(); }catch(e){ $("#delConfirm").innerHTML=`<p class="formerr">Couldn't delete that board. Try again.</p>`; } }; };
+}
+function readoutHtml(r){
+  return `<div class="readout"><span class="label">Trends in this board</span><h3>${esc(r.mood||"")}</h3>
+    ${(r.trends||[]).length?`<dl class="kv">${r.trends.map(t=>`<div><dt>${esc(t.match||"")}</dt><dd><b>${esc(t.name)}</b> ${esc(t.note||"")}${t.echo?` <i>Last time: ${esc(t.echo)}.</i>`:""}${(t.evidence||[]).length?` <span class="ev" style="display:inline-flex">${t.evidence.filter(id=>SIGNALS.some(s=>s.id===id)).map(id=>`<a href="#signals" data-sig="${id}">${id}</a>`).join("")}</span>`:""}</dd></div>`).join("")}</dl>`:""}
+    ${(r.palette||[]).length?`<div class="sw">${r.palette.map(c=>`<span><i style="background:${okHex(c[1])}"></i>${esc(c[0])}</span>`).join("")}</div>`:""}
+</div>`;
+}
+async function readBoard(b){
+  await caps; const out=$("#readout"), btn=$("#readB");
+  if(!sample){ out.innerHTML=`<div class="notice">Reading a board needs Claude. Open Foresight while signed in to Claude.</div>`; return; }
+  btn.disabled=true; out.innerHTML=`<div class="notice">Looking at the photos…</div>`;
+  try{
+    let lim=null; try{ lim=await sample.limits(); }catch(e){}
+    const max = lim&&lim.images ? lim.images.maxCount : 0;
+    const blobs=[];
+    for(const id of (b.images||[]).slice(0,Math.min(max,8))){ try{ const res=await fetch(blobUrl(id)); if(res.ok) blobs.push(await res.blob()); }catch(e){} }
+    const prompt=`You are Foresight, a fashion trend forecaster. Today is 4 November 2026. Look at this inspiration board${blobs.length?" and its photos":""} and name the trends in it.
+Board title: ${b.title}
+Caption: ${b.note||"(none)"}
+Tags: ${(b.tags||[]).join(", ")||"(none)"}
+Colors picked: ${(b.colors||[]).join(", ")||"(none)"}
+Known signals:
+${SIGNALS.map(s=>`${s.id}: ${s.num}. ${s.text}`).join("\n")}
+Return JSON only: {"mood":"a 3-6 word name for the board's mood","trends":[{"name":"trend you see","match":"strong|partial|new","note":"one sentence on what in the board shows it","echo":"the earlier era it recalls","evidence":["S01"]}] (2-4),"palette":[["color name","#RRGGBB"]] (3-5, drawn from the photos)}
+Use "new" when the board shows something none of the signals cover.`;
+    const opts={modelTier:"default",cache:false}; if(blobs.length) opts.images=blobs;
+    const r=await sample.json(prompt,opts);
+    out.innerHTML=readoutHtml(r);
+    if(db){ try{ await db.doc("boards/"+b.id).update({reading:r}); }catch(e){} }
+  }catch(e){ out.innerHTML=`<div class="notice">${esc(sampleCopy(e&&e.code))}</div>`; }
+  finally{ btn.disabled=false; }
+}
+
+/* image prep */
+async function shrink(file,max=1600){
+  try{ const bmp=await createImageBitmap(file); const s=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    const c=document.createElement("canvas"); c.width=Math.round(bmp.width*s); c.height=Math.round(bmp.height*s);
+    c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),"image/jpeg",0.86)); }catch(e){ return file; }
+}
+async function uploadAll(files,onStep){
+  const ids=[]; let i=0;
+  for(const f of files){ i++; onStep&&onStep(i,files.length); const blob=await shrink(f); const res=await assets.upload(blob); ids.push(res.id); }
+  return ids;
+}
+
+/* ---------------- sheet (forms) ---------------- */
+function openSheet(html,onSubmit){
+  const s=$("#sheet"); s.innerHTML=`<form novalidate>${html}</form>`; s.hidden=false;
+  const f=s.querySelector("form"); const first=f.querySelector("input,textarea,select"); first&&first.focus();
+  const close=()=>{s.hidden=true; s.innerHTML="";};
+  f.addEventListener("submit",async e=>{e.preventDefault(); await onSubmit(f,close);});
+  f.querySelector("[data-cancel]").onclick=close;
+  s.onclick=e=>{ if(e.target===s) close(); };
+  s.onkeydown=e=>{ if(e.key==="Escape") close(); };
+}
+const seasonOpts = sel => SEASONS.map(s=>`<option value="${s.k}" ${s.k===sel?"selected":""}>${s.name}</option>`).join("");
+
+function needSignIn(where){
+  $(where).innerHTML=`<div class="notice">Sign in with Google to post and agree with predictions. You can still browse everything here. <button class="btn small" type="button" data-signin>Sign in with Google</button></div>`;
+  const b=$(where).querySelector("[data-signin]"); if(b) b.onclick=signIn;
+}
+$("#newBoard").addEventListener("click",async()=>{
+  await caps; if(!canWrite()){ needSignIn("#boards-note"); return; }
+  if(!assets){ $("#boards-note").innerHTML=`<div class="notice">Photo uploads aren't open to your access level on this page. Ask the owner for Contributor access.</div>`; return; }
+  openSheet(`<h3>New board</h3>
+    <div class="field"><label class="label" for="b-title">Name</label><input id="b-title" maxlength="80" placeholder="e.g. Summer in Capri" required></div>
+    <div class="field"><label class="label" for="b-files">Photos (up to 12)</label><input type="file" id="b-files" accept="image/*" multiple><div class="thumbs" id="b-thumbs"></div></div>
+    <div class="field"><label class="label" for="b-note">Caption (optional)</label><input id="b-note" maxlength="200" placeholder="A few words about the vibe"></div>
+    <div class="field"><label class="label" for="b-tags">Tags (optional)</label><input id="b-tags" placeholder="linen, minimal, vintage"></div>
+    <div class="field"><span class="label">Colors</span><div class="colors">
+      <input type="color" id="b-c1" value="#c4d79f" aria-label="Color 1"><input type="color" id="b-c2" value="#2c7a58" aria-label="Color 2">
+      <input type="color" id="b-c3" value="#ebc3c0" aria-label="Color 3"><input type="color" id="b-c4" value="#f1e2a9" aria-label="Color 4"></div></div>
+    <p class="formerr" id="b-err" hidden></p>
+    <div class="actions"><button class="btn ghost" type="button" data-cancel>Cancel</button><button class="btn" type="submit" id="b-save">Create board</button></div>`,
+  async(f,close)=>{
+    const err=$("#b-err"), save=$("#b-save"); err.hidden=true;
+    const title=$("#b-title").value.trim(); const files=[...$("#b-files").files].slice(0,12);
+    if(!title){ err.textContent="Give the board a name."; err.hidden=false; return; }
+    if(!files.length){ err.textContent="Add at least one photo."; err.hidden=false; return; }
+    save.disabled=true;
+    try{
+      const ids=await uploadAll(files,(i,n)=>save.textContent=`Uploading ${i} of ${n}…`);
+      save.textContent="Saving…";
+      const doc={title,note:$("#b-note").value.trim(),
+        tags:$("#b-tags").value.split(",").map(t=>t.trim()).filter(Boolean).slice(0,8),
+        colors:["#b-c1","#b-c2","#b-c3","#b-c4"].map(s=>$(s).value),images:ids,author:me,at:new Date().toISOString()};
+      const ref=await db.collection("boards").add(doc);
+      close(); openBoard(ref.id);
+    }catch(e){ save.disabled=false; save.textContent="Create board";
+      err.textContent = e&&e.code==="quota_exceeded" ? "This page is out of storage. Ask the owner to clear old boards." : "Upload didn't go through. Check your photos (JPG or PNG under 20 MB) and try again."; err.hidden=false; }
+  });
+  $("#b-files").addEventListener("change",e=>{ $("#b-thumbs").innerHTML=""; [...e.target.files].slice(0,12).forEach(f=>{const i=document.createElement("img"); i.alt=""; i.src=URL.createObjectURL(f); $("#b-thumbs").appendChild(i);}); });
+});
+
+/* ---------------- predictions ---------------- */
+let predsData=[], votes={}, psort="top";
+function agreeCount(id){ let n=0; for(const u in votes) if(votes[u]&&votes[u][id]) n++; return n; }
+function renderPreds(){
+  const list=$("#preds");
+  if(!predsData.length){ list.innerHTML=`<div class="empty"><h3>No calls yet</h3><p>Be the first to put a prediction on the record. Say what you think is coming, which season, and how sure you are.</p></div>`; return; }
+  const arr=[...predsData].sort((a,b)=> psort==="top" ? (agreeCount(b.id)-agreeCount(a.id)) || (b.at||"").localeCompare(a.at||"") : (b.at||"").localeCompare(a.at||""));
+  const myV=(me&&votes[me])||{};
+  list.innerHTML=arr.map(p=>{
+    const mine = me && (p.author===me || isOwner);
+    return `<article class="pred ${p.image?"hasimg":""}">${p.image?`<img src="${blobUrl(p.image)}" alt="" loading="lazy">`:""}
+    <div style="min-width:0"><q>${esc(p.text)}</q>
+      <div class="pm"><span class="mono">${esc(seasonName(p.season))}</span><span>${esc((CATS.find(c=>c[0]===p.cat)||["","Fashion"])[1])}</span>
+      <span class="mono">${Math.round(p.confidence||0)}% sure</span><span>${esc(who(p.author))}</span>
+      ${p.verdict?`<span class="verdict v-${p.verdict}">${p.verdict==="hit"?"Came true":"Missed"}</span>`:""}</div>
+      ${p.reason?`<p class="reason">${esc(p.reason)}</p>`:""}
+      ${isOwner||mine?`<div class="pm">${isOwner?`<button class="linkbtn" type="button" data-verdict="hit" data-id="${esc(p.id)}">Mark came true</button><button class="linkbtn" type="button" data-verdict="miss" data-id="${esc(p.id)}">Mark missed</button>`:""}${mine?`<button class="linkbtn" type="button" data-del="${esc(p.id)}">Delete</button>`:""}</div>`:""}
+    </div>
+    <div class="agree"><span class="n">${agreeCount(p.id)}</span><button type="button" data-agree="${esc(p.id)}" aria-pressed="${!!myV[p.id]}">${myV[p.id]?"Agreed":"Agree"}</button></div></article>`;
+  }).join("");
+}
+$("#psort").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(!b) return; psort=b.dataset.sort; document.querySelectorAll("#psort .chip").forEach(c=>c.setAttribute("aria-pressed",c===b)); renderPreds();});
+let voteBusy=false;
+$("#preds").addEventListener("click",async e=>{
+  const a=e.target.closest("[data-agree]"), v=e.target.closest("[data-verdict]"), d=e.target.closest("[data-del]");
+  await caps;
+  if(a){ if(!canWrite()){ needSignIn("#preds-note"); return; } if(voteBusy) return; voteBusy=true;
+    const id=a.dataset.agree; const mineV={...((votes[me])||{})}; if(mineV[id]) delete mineV[id]; else mineV[id]=true;
+    votes[me]=mineV; renderPreds();
+    try{ await db.doc("votes/"+me).set(mineV); }catch(e){} voteBusy=false; }
+  if(v&&isOwner){ try{ await db.doc("predictions/"+v.dataset.id).update({verdict:v.dataset.verdict}); }catch(e){} }
+  if(d){ try{ await db.doc("predictions/"+d.dataset.del).delete(); }catch(e){} }
+});
+$("#newPred").addEventListener("click",async()=>{
+  await caps; if(!canWrite()){ needSignIn("#preds-note"); return; }
+  openSheet(`<h3>Make a prediction</h3>
+    <div class="field"><label class="label" for="p-text">I predict…</label><textarea id="p-text" maxlength="200" placeholder="e.g. Mint replaces white as the summer shirt color"></textarea></div>
+    <div class="field"><label class="label" for="p-season">Season</label><select id="p-season">${seasonOpts(season)}</select></div>
+    <input type="hidden" id="p-cat" value="womenswear">
+    <div class="field"><label class="label" for="p-conf">How sure are you? <span class="mono" id="p-cv">60%</span></label><input type="range" id="p-conf" min="10" max="100" step="5" value="60"></div>
+    <div class="field"><label class="label" for="p-reason">Why? (optional)</label><textarea id="p-reason" maxlength="400" placeholder="What you've seen that backs this up"></textarea></div>
+    ${assets?`<div class="field"><label class="label" for="p-file">Photo (optional)</label><input type="file" id="p-file" accept="image/*"></div>`:""}
+    <p class="formerr" id="p-err" hidden></p>
+    <div class="actions"><button class="btn ghost" type="button" data-cancel>Cancel</button><button class="btn" type="submit" id="p-save">Post prediction</button></div>`,
+  async(f,close)=>{
+    const err=$("#p-err"), save=$("#p-save"); err.hidden=true;
+    const text=$("#p-text").value.trim(); if(text.length<8){ err.textContent="Write your prediction in a sentence."; err.hidden=false; return; }
+    save.disabled=true; save.textContent="Posting…";
+    try{
+      let image=null; const fi=$("#p-file"); if(fi&&fi.files[0]){ image=(await uploadAll([fi.files[0]]))[0]; }
+      await db.collection("predictions").add({text,season:$("#p-season").value,cat:$("#p-cat").value,confidence:+$("#p-conf").value,
+        reason:$("#p-reason").value.trim(),image,author:me,at:new Date().toISOString()});
+      close();
+    }catch(e){ save.disabled=false; save.textContent="Post prediction"; err.textContent="That didn't post. Check your connection and try again."; err.hidden=false; }
+  });
+  $("#p-conf").addEventListener("input",e=>$("#p-cv").textContent=e.target.value+"%");
+});
+
+/* ---------------- live data ---------------- */
+function loadingNote(sel,t){ $(sel).innerHTML=t?`<div class="notice">${esc(t)}</div>`:""; }
+async function startLive(){
+  await caps;
+  if(!db){ boardsData=STATIC_BOARDS; renderForecast(); return; }
+  const timers={};
+  const watch=(key,sel,q,fn)=>{
+    timers[key]=setTimeout(()=>loadingNote(sel,"Still connecting to the community feed. Posts will appear when it answers."),10000);
+    q.onSnapshot(snap=>{ if(!snap.metadata||!snap.metadata.fromCache){ clearTimeout(timers[key]); loadingNote(sel,""); } fn(snap); },
+      ()=>{ clearTimeout(timers[key]); loadingNote(sel,"The community feed is unavailable right now."); });
+  };
+  boardsData=STATIC_BOARDS; renderBoards(); renderHero(); renderForecast();
+  watch("p","#preds-note",db.collection("predictions").orderBy("at","desc").limit(300),async snap=>{
+    predsData=snap.docs.map(d=>({id:d.id,...d.data()})); await resolveNames(predsData.map(p=>p.author)); renderPreds();
+  });
+  if(me) db.doc("saved/"+me).onSnapshot(snap=>{ saved=(snap.exists&&snap.data()&&snap.data().ids)||{}; renderBoards(); if(openBoardId) renderBoardView(); },()=>{});
+  db.collection("votes").onSnapshot(snap=>{ const v={}; snap.docs.forEach(d=>v[d.id]=d.data()); votes=v; renderPreds(); },()=>{});
+  db.collection("forecasts").onSnapshot(async snap=>{ const s={}; snap.docs.forEach(d=>s[d.id]=d.data()); stored=s;
+    await resolveNames(Object.values(s).map(f=>f.author)); renderForecast(); },()=>{});
+}
+
+/* ---------------- boot ---------------- */
+renderStrip(); renderForecast(); renderSignals(); renderEchoes(); renderBoards(); renderPreds(); route();
+renderHero();
+
+/* ---------------- scroll intro ---------------- */
+(function(){
+  const root=document.documentElement;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce) return;
+  root.classList.add("intro-on");
+  const mast=$("#mast"), logo=mast.querySelector(".logo");
+  let ty0=0, s0=1, D=1, raf=0;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  function measure(){
+    logo.style.transform="none";
+    const mh=mast.offsetHeight;
+    D=Math.max(Math.round(innerHeight*0.7), innerHeight-mh+60);
+    root.style.setProperty("--introD",D+"px");
+    root.style.setProperty("--mastH",mh+"px");
+    const m=mast.getBoundingClientRect(), rg=document.createRange(); rg.selectNodeContents(logo);
+    const r=rg.getBoundingClientRect();
+    const cy=(r.top-m.top)+r.height/2;
+    ty0=innerHeight/2-cy;
+    s0=Math.max(1,Math.min(2.4,(innerWidth*0.86)/r.width));
+    update();
+  }
+  function update(){
+    raf=0;
+    const p=Math.min(1,Math.max(0,scrollY/D)), e=ease(p);
+    logo.style.transform=p>=1?"none":`translate3d(0,${(ty0*(1-e)).toFixed(1)}px,0) scale(${(1+(s0-1)*(1-e)).toFixed(3)})`;
+    root.style.setProperty("--chrome",Math.min(1,Math.max(0,(p-.55)/.4)).toFixed(3));
+    root.style.setProperty("--cue",Math.max(0,1-p*4).toFixed(3));
+  }
+  addEventListener("scroll",()=>{ if(!raf) raf=requestAnimationFrame(update); },{passive:true});
+  addEventListener("resize",()=>{ clearTimeout(window._im); window._im=setTimeout(measure,120); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
+})();
+
+/* ---------------- reveal on scroll ---------------- */
+(function(){
+  if(!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const root=document.documentElement; root.classList.add("rv-ready");
+  const io=new IntersectionObserver(es=>{ for(const e of es) if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } },{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  const SEL=".vhead,.strip,.trend,.stat,.mom,.chipcard,h3.sub,.ab-hero,.ab-sec,.mood>div,.pred,.empty,.tdetail .masonry figure,.td-head";
+  function scan(){
+    document.querySelectorAll(SEL).forEach(el=>{
+      if(el.classList.contains("reveal")) return;
+      const sibs=[...el.parentElement.children].filter(x=>x.matches(SEL));
+      el.style.setProperty("--d",Math.min(6,Math.max(0,sibs.indexOf(el))));
+      el.classList.add("reveal"); io.observe(el);
+    });
+  }
+  let t=0; new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(scan,30); }).observe(document.body,{childList:true,subtree:true});
+  scan();
+})();
+startLive();
+</script>
+
+</body>
+</html>
